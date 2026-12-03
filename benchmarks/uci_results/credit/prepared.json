@@ -1,0 +1,38 @@
+{
+  "dataset": "credit",
+  "uci_id": 350,
+  "samples": 30000,
+  "raw_features": 23,
+  "encoded_features": 23,
+  "fit_samples": 19200,
+  "validation_samples": 4800,
+  "test_samples": 6000,
+  "test_policy": "fixed stratified 20% holdout of the full UCI dataset",
+  "target_definition": "payment default (1 versus 0)",
+  "protocol": "uci-fit-minmax-onehot-v1",
+  "source": {
+    "uci_id": 350,
+    "name": "Default of Credit Card Clients",
+    "repository_url": "https://archive.ics.uci.edu/dataset/350/default+of+credit+card+clients",
+    "data_url": "https://archive.ics.uci.edu/static/public/350/data.csv",
+    "dataset_doi": "10.24432/C55S3H",
+    "last_updated": "Fri Mar 29 2024",
+    "client": "ucimlrepo",
+    "client_version": "0.0.7",
+    "target_column": "Y",
+    "sha256": "bb502a3d2cafd99c8a6d008161be72e94f3e4a9065853052c585bcb4ff5abce4"
+  },
+  "feature_scale": 3.100586175918579,
+  "train_class_counts": {
+    "negative": 14953,
+    "positive": 4247
+  },
+  "validation_class_counts": {
+    "negative": 3738,
+    "positive": 1062
+  },
+  "test_class_counts": {
+    "negative": 4673,
+    "positive": 1327
+  }
+}

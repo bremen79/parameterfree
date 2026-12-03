@@ -1,0 +1,485 @@
+{
+  "dataset": "covertype training split",
+  "url": "https://archive.ics.uci.edu/dataset/31/covertype",
+  "download_url": "https://archive.ics.uci.edu/static/public/31/data.csv",
+  "sha256": "2a7c832f35e843d198b760c3b7f309473fe245ed5b0d86fa5b9dbafbcb15ca2f",
+  "samples": 581012,
+  "features_without_intercept": 54,
+  "intercept": true,
+  "feature_scale": 2.935230016708374,
+  "scaling": "FIT-only median imputation, numeric min/max and categorical one-hot encoding; all features including intercept divided by FIT max row L2 norm",
+  "fit_samples": 371847,
+  "validation_samples": 92962,
+  "validation_fraction": 0.2,
+  "split_seed": 42,
+  "split_sha256": "75323aa82f4737bf7754d5b74f0a99db6ca3e892298cbf9ecd0d99bc97fbd053",
+  "initialization": "all coefficients and intercept zero",
+  "objective": "unregularized mean logistic loss",
+  "average": "non-Adam: official schedule-free evaluation point x; Adam: last iterate",
+  "evaluation": "fit and validation subsets; Adam last, others schedule-free output; no test evaluation; score >= 0 predicts +1",
+  "sampling": "one permutation without replacement; each fit example exactly once; seed controls ordering only",
+  "iterations": 371847,
+  "batch_size": 1,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "eval_points": 60,
+  "device": "cpu",
+  "dtype": "float32",
+  "threads": 1,
+  "torch_version": "2.6.0+cu124",
+  "numpy_version": "2.2.4",
+  "python": "3.12.2",
+  "compile": true,
+  "error_if_nonfinite": true,
+  "schedule_free": true,
+  "optimizer_settings": {
+    "Adam": {
+      "lr": 0.01
+    }
+  },
+  "clipping": null,
+  "weight_decay": 0,
+  "lr_schedule": {
+    "Adam": "warmup_cosine",
+    "warmup_fraction": 0.05,
+    "minimum_lr_ratio": 0.0,
+    "others": "constant"
+  },
+  "band": "mean +/- one sample standard deviation across seeds",
+  "runs": [
+    {
+      "optimizer": "Adam",
+      "seed": 0,
+      "status": "completed",
+      "last_iteration": 371847
+    },
+    {
+      "optimizer": "Adam",
+      "seed": 1,
+      "status": "completed",
+      "last_iteration": 371847
+    },
+    {
+      "optimizer": "Adam",
+      "seed": 2,
+      "status": "completed",
+      "last_iteration": 371847
+    }
+  ],
+  "dataset_name": "covertype",
+  "one_pass": true,
+  "test_fraction": 0.2,
+  "internal_test_samples": 116203,
+  "test_samples": 116203,
+  "test_policy": "fixed stratified 20% holdout of the full UCI dataset",
+  "uci_id": 31,
+  "source": {
+    "uci_id": 31,
+    "name": "Covertype",
+    "repository_url": "https://archive.ics.uci.edu/dataset/31/covertype",
+    "data_url": "https://archive.ics.uci.edu/static/public/31/data.csv",
+    "dataset_doi": "10.24432/C50K5N",
+    "last_updated": "Sat Mar 16 2024",
+    "client": "ucimlrepo",
+    "client_version": "0.0.7",
+    "target_column": "Cover_Type",
+    "sha256": "2a7c832f35e843d198b760c3b7f309473fe245ed5b0d86fa5b9dbafbcb15ca2f"
+  },
+  "preprocessing": {
+    "protocol": "uci-fit-minmax-onehot-v1",
+    "numeric": [
+      {
+        "name": "Elevation",
+        "median": 2996.0,
+        "minimum": 1860.0,
+        "span": 1997.0
+      },
+      {
+        "name": "Aspect",
+        "median": 127.0,
+        "minimum": 0.0,
+        "span": 360.0
+      },
+      {
+        "name": "Slope",
+        "median": 13.0,
+        "minimum": 0.0,
+        "span": 66.0
+      },
+      {
+        "name": "Horizontal_Distance_To_Hydrology",
+        "median": 218.0,
+        "minimum": 0.0,
+        "span": 1397.0
+      },
+      {
+        "name": "Vertical_Distance_To_Hydrology",
+        "median": 30.0,
+        "minimum": -166.0,
+        "span": 765.0
+      },
+      {
+        "name": "Horizontal_Distance_To_Roadways",
+        "median": 2001.0,
+        "minimum": 0.0,
+        "span": 7112.0
+      },
+      {
+        "name": "Hillshade_9am",
+        "median": 218.0,
+        "minimum": 0.0,
+        "span": 254.0
+      },
+      {
+        "name": "Hillshade_Noon",
+        "median": 226.0,
+        "minimum": 0.0,
+        "span": 254.0
+      },
+      {
+        "name": "Hillshade_3pm",
+        "median": 143.0,
+        "minimum": 0.0,
+        "span": 254.0
+      },
+      {
+        "name": "Horizontal_Distance_To_Fire_Points",
+        "median": 1712.0,
+        "minimum": 0.0,
+        "span": 7172.0
+      },
+      {
+        "name": "Wilderness_Area1",
+        "median": 0.0,
+        "minimum": 0.0,
+        "span": 1.0
+      },
+      {
+        "name": "Soil_Type1",
+        "median": 0.0,
+        "minimum": 0.0,
+        "span": 1.0
+      },
+      {
+        "name": "Soil_Type2",
+        "median": 0.0,
+        "minimum": 0.0,
+        "span": 1.0
+      },
+      {
+        "name": "Soil_Type3",
+        "median": 0.0,
+        "minimum": 0.0,
+        "span": 1.0
+      },
+      {
+        "name": "Soil_Type4",
+        "median": 0.0,
+        "minimum": 0.0,
+        "span": 1.0
+      },
+      {
+        "name": "Soil_Type5",
+        "median": 0.0,
+        "minimum": 0.0,
+        "span": 1.0
+      },
+      {
+        "name": "Soil_Type6",
+        "median": 0.0,
+        "minimum": 0.0,
+        "span": 1.0
+      },
+      {
+        "name": "Soil_Type7",
+        "median": 0.0,
+        "minimum": 0.0,
+        "span": 1.0
+      },
+      {
+        "name": "Soil_Type8",
+        "median": 0.0,
+        "minimum": 0.0,
+        "span": 1.0
+      },
+      {
+        "name": "Soil_Type9",
+        "median": 0.0,
+        "minimum": 0.0,
+        "span": 1.0
+      },
+      {
+        "name": "Soil_Type10",
+        "median": 0.0,
+        "minimum": 0.0,
+        "span": 1.0
+      },
+      {
+        "name": "Soil_Type11",
+        "median": 0.0,
+        "minimum": 0.0,
+        "span": 1.0
+      },
+      {
+        "name": "Soil_Type12",
+        "median": 0.0,
+        "minimum": 0.0,
+        "span": 1.0
+      },
+      {
+        "name": "Soil_Type13",
+        "median": 0.0,
+        "minimum": 0.0,
+        "span": 1.0
+      },
+      {
+        "name": "Soil_Type14",
+        "median": 0.0,
+        "minimum": 0.0,
+        "span": 1.0
+      },
+      {
+        "name": "Soil_Type15",
+        "median": 0.0,
+        "minimum": 0.0,
+        "span": 1.0
+      },
+      {
+        "name": "Soil_Type16",
+        "median": 0.0,
+        "minimum": 0.0,
+        "span": 1.0
+      },
+      {
+        "name": "Soil_Type17",
+        "median": 0.0,
+        "minimum": 0.0,
+        "span": 1.0
+      },
+      {
+        "name": "Soil_Type18",
+        "median": 0.0,
+        "minimum": 0.0,
+        "span": 1.0
+      },
+      {
+        "name": "Soil_Type19",
+        "median": 0.0,
+        "minimum": 0.0,
+        "span": 1.0
+      },
+      {
+        "name": "Soil_Type20",
+        "median": 0.0,
+        "minimum": 0.0,
+        "span": 1.0
+      },
+      {
+        "name": "Soil_Type21",
+        "median": 0.0,
+        "minimum": 0.0,
+        "span": 1.0
+      },
+      {
+        "name": "Soil_Type22",
+        "median": 0.0,
+        "minimum": 0.0,
+        "span": 1.0
+      },
+      {
+        "name": "Soil_Type23",
+        "median": 0.0,
+        "minimum": 0.0,
+        "span": 1.0
+      },
+      {
+        "name": "Soil_Type24",
+        "median": 0.0,
+        "minimum": 0.0,
+        "span": 1.0
+      },
+      {
+        "name": "Soil_Type25",
+        "median": 0.0,
+        "minimum": 0.0,
+        "span": 1.0
+      },
+      {
+        "name": "Soil_Type26",
+        "median": 0.0,
+        "minimum": 0.0,
+        "span": 1.0
+      },
+      {
+        "name": "Soil_Type27",
+        "median": 0.0,
+        "minimum": 0.0,
+        "span": 1.0
+      },
+      {
+        "name": "Soil_Type28",
+        "median": 0.0,
+        "minimum": 0.0,
+        "span": 1.0
+      },
+      {
+        "name": "Soil_Type29",
+        "median": 0.0,
+        "minimum": 0.0,
+        "span": 1.0
+      },
+      {
+        "name": "Soil_Type30",
+        "median": 0.0,
+        "minimum": 0.0,
+        "span": 1.0
+      },
+      {
+        "name": "Soil_Type31",
+        "median": 0.0,
+        "minimum": 0.0,
+        "span": 1.0
+      },
+      {
+        "name": "Soil_Type32",
+        "median": 0.0,
+        "minimum": 0.0,
+        "span": 1.0
+      },
+      {
+        "name": "Soil_Type33",
+        "median": 0.0,
+        "minimum": 0.0,
+        "span": 1.0
+      },
+      {
+        "name": "Soil_Type34",
+        "median": 0.0,
+        "minimum": 0.0,
+        "span": 1.0
+      },
+      {
+        "name": "Soil_Type35",
+        "median": 0.0,
+        "minimum": 0.0,
+        "span": 1.0
+      },
+      {
+        "name": "Soil_Type36",
+        "median": 0.0,
+        "minimum": 0.0,
+        "span": 1.0
+      },
+      {
+        "name": "Soil_Type37",
+        "median": 0.0,
+        "minimum": 0.0,
+        "span": 1.0
+      },
+      {
+        "name": "Soil_Type38",
+        "median": 0.0,
+        "minimum": 0.0,
+        "span": 1.0
+      },
+      {
+        "name": "Soil_Type39",
+        "median": 0.0,
+        "minimum": 0.0,
+        "span": 1.0
+      },
+      {
+        "name": "Soil_Type40",
+        "median": 0.0,
+        "minimum": 0.0,
+        "span": 1.0
+      },
+      {
+        "name": "Wilderness_Area2",
+        "median": 0.0,
+        "minimum": 0.0,
+        "span": 1.0
+      },
+      {
+        "name": "Wilderness_Area3",
+        "median": 0.0,
+        "minimum": 0.0,
+        "span": 1.0
+      },
+      {
+        "name": "Wilderness_Area4",
+        "median": 0.0,
+        "minimum": 0.0,
+        "span": 1.0
+      }
+    ],
+    "categorical": [],
+    "feature_names": [
+      "Elevation",
+      "Aspect",
+      "Slope",
+      "Horizontal_Distance_To_Hydrology",
+      "Vertical_Distance_To_Hydrology",
+      "Horizontal_Distance_To_Roadways",
+      "Hillshade_9am",
+      "Hillshade_Noon",
+      "Hillshade_3pm",
+      "Horizontal_Distance_To_Fire_Points",
+      "Wilderness_Area1",
+      "Soil_Type1",
+      "Soil_Type2",
+      "Soil_Type3",
+      "Soil_Type4",
+      "Soil_Type5",
+      "Soil_Type6",
+      "Soil_Type7",
+      "Soil_Type8",
+      "Soil_Type9",
+      "Soil_Type10",
+      "Soil_Type11",
+      "Soil_Type12",
+      "Soil_Type13",
+      "Soil_Type14",
+      "Soil_Type15",
+      "Soil_Type16",
+      "Soil_Type17",
+      "Soil_Type18",
+      "Soil_Type19",
+      "Soil_Type20",
+      "Soil_Type21",
+      "Soil_Type22",
+      "Soil_Type23",
+      "Soil_Type24",
+      "Soil_Type25",
+      "Soil_Type26",
+      "Soil_Type27",
+      "Soil_Type28",
+      "Soil_Type29",
+      "Soil_Type30",
+      "Soil_Type31",
+      "Soil_Type32",
+      "Soil_Type33",
+      "Soil_Type34",
+      "Soil_Type35",
+      "Soil_Type36",
+      "Soil_Type37",
+      "Soil_Type38",
+      "Soil_Type39",
+      "Soil_Type40",
+      "Wilderness_Area2",
+      "Wilderness_Area3",
+      "Wilderness_Area4"
+    ],
+    "unknown_categories": "all-zero block",
+    "missing_category": "<missing>"
+  },
+  "target_definition": "cover type 2 versus all other types",
+  "order_sha256": {
+    "0": "c16b49d378e0bd6be262b2f92cad001665626ad9d1a4aeea3f15c75115653028",
+    "1": "e624a08300b7f2809bf3480297a53fae91bbdad72fbf418be4c81845001c670b",
+    "2": "b35d7ee30b9e056c49b1e97ea6d8f2e444ec05865af9961cff39a111001b3935"
+  }
+}

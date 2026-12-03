@@ -1,0 +1,679 @@
+{
+  "dataset": "adult training split",
+  "url": "https://archive.ics.uci.edu/dataset/2/adult",
+  "download_url": "https://archive.ics.uci.edu/static/public/2/data.csv",
+  "sha256": "855486fccf2d0b2e5be7581b225fd61478eb03fb7304488ea5b0868ca5215573",
+  "samples": 48842,
+  "features_without_intercept": 108,
+  "intercept": true,
+  "feature_scale": 3.4256577491760254,
+  "scaling": "FIT-only median imputation, numeric min/max and categorical one-hot encoding; all features including intercept divided by FIT max row L2 norm",
+  "fit_samples": 26048,
+  "validation_samples": 6513,
+  "validation_fraction": 0.2,
+  "split_seed": 42,
+  "split_sha256": "5d2199369c155cbe69fbd924585453aa1685a6c146eb1d2e631b72a36a037446",
+  "initialization": "all coefficients and intercept zero",
+  "objective": "unregularized mean logistic loss",
+  "average": "non-Adam: official schedule-free evaluation point x; Adam: last iterate",
+  "evaluation": "fit and validation subsets; Adam last, others schedule-free output; no test evaluation; score >= 0 predicts +1",
+  "sampling": "one permutation without replacement; each fit example exactly once; seed controls ordering only",
+  "iterations": 26048,
+  "batch_size": 1,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "eval_points": 60,
+  "device": "cpu",
+  "dtype": "float32",
+  "threads": 1,
+  "torch_version": "2.6.0+cu124",
+  "numpy_version": "2.2.4",
+  "python": "3.12.2",
+  "compile": true,
+  "error_if_nonfinite": true,
+  "schedule_free": true,
+  "optimizer_settings": {
+    "Adam": {
+      "lr": 0.1
+    },
+    "COCOB": {
+      "alpha": 100,
+      "eps": 1e-08
+    },
+    "KT": {
+      "w": 0.0001
+    },
+    "cKT": {
+      "w": 0.0001
+    },
+    "ConicFTRL": {
+      "epsilon": 1,
+      "gamma": 1
+    },
+    "cConicFTRL": {
+      "epsilon": 1,
+      "gamma": 1
+    },
+    "cPDE": {
+      "C": 1
+    },
+    "AdaptivePDE": {
+      "epsilon": 1,
+      "alpha": 1
+    }
+  },
+  "clipping": null,
+  "weight_decay": 0,
+  "lr_schedule": {
+    "Adam": "warmup_cosine",
+    "warmup_fraction": 0.05,
+    "minimum_lr_ratio": 0.0,
+    "others": "constant"
+  },
+  "band": "mean +/- one sample standard deviation across seeds",
+  "runs": [
+    {
+      "optimizer": "COCOB",
+      "seed": 0,
+      "status": "completed",
+      "last_iteration": 26048
+    },
+    {
+      "optimizer": "KT",
+      "seed": 0,
+      "status": "completed",
+      "last_iteration": 26048
+    },
+    {
+      "optimizer": "cKT",
+      "seed": 0,
+      "status": "completed",
+      "last_iteration": 26048
+    },
+    {
+      "optimizer": "ConicFTRL",
+      "seed": 0,
+      "status": "completed",
+      "last_iteration": 26048
+    },
+    {
+      "optimizer": "cConicFTRL",
+      "seed": 0,
+      "status": "completed",
+      "last_iteration": 26048
+    },
+    {
+      "optimizer": "cPDE",
+      "seed": 0,
+      "status": "completed",
+      "last_iteration": 26048
+    },
+    {
+      "optimizer": "COCOB",
+      "seed": 1,
+      "status": "completed",
+      "last_iteration": 26048
+    },
+    {
+      "optimizer": "KT",
+      "seed": 1,
+      "status": "completed",
+      "last_iteration": 26048
+    },
+    {
+      "optimizer": "cKT",
+      "seed": 1,
+      "status": "completed",
+      "last_iteration": 26048
+    },
+    {
+      "optimizer": "ConicFTRL",
+      "seed": 1,
+      "status": "completed",
+      "last_iteration": 26048
+    },
+    {
+      "optimizer": "cConicFTRL",
+      "seed": 1,
+      "status": "completed",
+      "last_iteration": 26048
+    },
+    {
+      "optimizer": "cPDE",
+      "seed": 1,
+      "status": "completed",
+      "last_iteration": 26048
+    },
+    {
+      "optimizer": "COCOB",
+      "seed": 2,
+      "status": "completed",
+      "last_iteration": 26048
+    },
+    {
+      "optimizer": "KT",
+      "seed": 2,
+      "status": "completed",
+      "last_iteration": 26048
+    },
+    {
+      "optimizer": "cKT",
+      "seed": 2,
+      "status": "completed",
+      "last_iteration": 26048
+    },
+    {
+      "optimizer": "ConicFTRL",
+      "seed": 2,
+      "status": "completed",
+      "last_iteration": 26048
+    },
+    {
+      "optimizer": "cConicFTRL",
+      "seed": 2,
+      "status": "completed",
+      "last_iteration": 26048
+    },
+    {
+      "optimizer": "cPDE",
+      "seed": 2,
+      "status": "completed",
+      "last_iteration": 26048
+    },
+    {
+      "optimizer": "Adam",
+      "seed": 0,
+      "status": "completed",
+      "last_iteration": 26048
+    },
+    {
+      "optimizer": "Adam",
+      "seed": 1,
+      "status": "completed",
+      "last_iteration": 26048
+    },
+    {
+      "optimizer": "Adam",
+      "seed": 2,
+      "status": "completed",
+      "last_iteration": 26048
+    },
+    {
+      "optimizer": "AdaptivePDE",
+      "seed": 0,
+      "status": "completed",
+      "last_iteration": 26048
+    },
+    {
+      "optimizer": "AdaptivePDE",
+      "seed": 1,
+      "status": "completed",
+      "last_iteration": 26048
+    },
+    {
+      "optimizer": "AdaptivePDE",
+      "seed": 2,
+      "status": "completed",
+      "last_iteration": 26048
+    }
+  ],
+  "dataset_name": "adult",
+  "one_pass": true,
+  "test_fraction": 0.0,
+  "internal_test_samples": 0,
+  "test_samples": 16281,
+  "test_policy": "original Adult train/test partition, identified by original target punctuation",
+  "uci_id": 2,
+  "source": {
+    "uci_id": 2,
+    "name": "Adult",
+    "repository_url": "https://archive.ics.uci.edu/dataset/2/adult",
+    "data_url": "https://archive.ics.uci.edu/static/public/2/data.csv",
+    "dataset_doi": "10.24432/C5XW20",
+    "last_updated": "Tue Sep 24 2024",
+    "client": "ucimlrepo",
+    "client_version": "0.0.7",
+    "target_column": "income",
+    "sha256": "855486fccf2d0b2e5be7581b225fd61478eb03fb7304488ea5b0868ca5215573"
+  },
+  "preprocessing": {
+    "protocol": "uci-fit-minmax-onehot-v1",
+    "numeric": [
+      {
+        "name": "age",
+        "median": 37.0,
+        "minimum": 17.0,
+        "span": 73.0
+      },
+      {
+        "name": "fnlwgt",
+        "median": 178605.5,
+        "minimum": 12285.0,
+        "span": 1472420.0
+      },
+      {
+        "name": "education-num",
+        "median": 10.0,
+        "minimum": 1.0,
+        "span": 15.0
+      },
+      {
+        "name": "capital-gain",
+        "median": 0.0,
+        "minimum": 0.0,
+        "span": 99999.0
+      },
+      {
+        "name": "capital-loss",
+        "median": 0.0,
+        "minimum": 0.0,
+        "span": 4356.0
+      },
+      {
+        "name": "hours-per-week",
+        "median": 40.0,
+        "minimum": 1.0,
+        "span": 98.0
+      }
+    ],
+    "categorical": [
+      {
+        "name": "workclass",
+        "levels": [
+          "<missing>",
+          "Federal-gov",
+          "Local-gov",
+          "Never-worked",
+          "Private",
+          "Self-emp-inc",
+          "Self-emp-not-inc",
+          "State-gov",
+          "Without-pay"
+        ]
+      },
+      {
+        "name": "education",
+        "levels": [
+          "10th",
+          "11th",
+          "12th",
+          "1st-4th",
+          "5th-6th",
+          "7th-8th",
+          "9th",
+          "Assoc-acdm",
+          "Assoc-voc",
+          "Bachelors",
+          "Doctorate",
+          "HS-grad",
+          "Masters",
+          "Preschool",
+          "Prof-school",
+          "Some-college"
+        ]
+      },
+      {
+        "name": "marital-status",
+        "levels": [
+          "Divorced",
+          "Married-AF-spouse",
+          "Married-civ-spouse",
+          "Married-spouse-absent",
+          "Never-married",
+          "Separated",
+          "Widowed"
+        ]
+      },
+      {
+        "name": "occupation",
+        "levels": [
+          "<missing>",
+          "Adm-clerical",
+          "Armed-Forces",
+          "Craft-repair",
+          "Exec-managerial",
+          "Farming-fishing",
+          "Handlers-cleaners",
+          "Machine-op-inspct",
+          "Other-service",
+          "Priv-house-serv",
+          "Prof-specialty",
+          "Protective-serv",
+          "Sales",
+          "Tech-support",
+          "Transport-moving"
+        ]
+      },
+      {
+        "name": "relationship",
+        "levels": [
+          "Husband",
+          "Not-in-family",
+          "Other-relative",
+          "Own-child",
+          "Unmarried",
+          "Wife"
+        ]
+      },
+      {
+        "name": "race",
+        "levels": [
+          "Amer-Indian-Eskimo",
+          "Asian-Pac-Islander",
+          "Black",
+          "Other",
+          "White"
+        ]
+      },
+      {
+        "name": "sex",
+        "levels": [
+          "Female",
+          "Male"
+        ]
+      },
+      {
+        "name": "native-country",
+        "levels": [
+          "<missing>",
+          "Cambodia",
+          "Canada",
+          "China",
+          "Columbia",
+          "Cuba",
+          "Dominican-Republic",
+          "Ecuador",
+          "El-Salvador",
+          "England",
+          "France",
+          "Germany",
+          "Greece",
+          "Guatemala",
+          "Haiti",
+          "Holand-Netherlands",
+          "Honduras",
+          "Hong",
+          "Hungary",
+          "India",
+          "Iran",
+          "Ireland",
+          "Italy",
+          "Jamaica",
+          "Japan",
+          "Laos",
+          "Mexico",
+          "Nicaragua",
+          "Outlying-US(Guam-USVI-etc)",
+          "Peru",
+          "Philippines",
+          "Poland",
+          "Portugal",
+          "Puerto-Rico",
+          "Scotland",
+          "South",
+          "Taiwan",
+          "Thailand",
+          "Trinadad&Tobago",
+          "United-States",
+          "Vietnam",
+          "Yugoslavia"
+        ]
+      }
+    ],
+    "feature_names": [
+      "age",
+      "fnlwgt",
+      "education-num",
+      "capital-gain",
+      "capital-loss",
+      "hours-per-week",
+      "workclass=<missing>",
+      "workclass=Federal-gov",
+      "workclass=Local-gov",
+      "workclass=Never-worked",
+      "workclass=Private",
+      "workclass=Self-emp-inc",
+      "workclass=Self-emp-not-inc",
+      "workclass=State-gov",
+      "workclass=Without-pay",
+      "education=10th",
+      "education=11th",
+      "education=12th",
+      "education=1st-4th",
+      "education=5th-6th",
+      "education=7th-8th",
+      "education=9th",
+      "education=Assoc-acdm",
+      "education=Assoc-voc",
+      "education=Bachelors",
+      "education=Doctorate",
+      "education=HS-grad",
+      "education=Masters",
+      "education=Preschool",
+      "education=Prof-school",
+      "education=Some-college",
+      "marital-status=Divorced",
+      "marital-status=Married-AF-spouse",
+      "marital-status=Married-civ-spouse",
+      "marital-status=Married-spouse-absent",
+      "marital-status=Never-married",
+      "marital-status=Separated",
+      "marital-status=Widowed",
+      "occupation=<missing>",
+      "occupation=Adm-clerical",
+      "occupation=Armed-Forces",
+      "occupation=Craft-repair",
+      "occupation=Exec-managerial",
+      "occupation=Farming-fishing",
+      "occupation=Handlers-cleaners",
+      "occupation=Machine-op-inspct",
+      "occupation=Other-service",
+      "occupation=Priv-house-serv",
+      "occupation=Prof-specialty",
+      "occupation=Protective-serv",
+      "occupation=Sales",
+      "occupation=Tech-support",
+      "occupation=Transport-moving",
+      "relationship=Husband",
+      "relationship=Not-in-family",
+      "relationship=Other-relative",
+      "relationship=Own-child",
+      "relationship=Unmarried",
+      "relationship=Wife",
+      "race=Amer-Indian-Eskimo",
+      "race=Asian-Pac-Islander",
+      "race=Black",
+      "race=Other",
+      "race=White",
+      "sex=Female",
+      "sex=Male",
+      "native-country=<missing>",
+      "native-country=Cambodia",
+      "native-country=Canada",
+      "native-country=China",
+      "native-country=Columbia",
+      "native-country=Cuba",
+      "native-country=Dominican-Republic",
+      "native-country=Ecuador",
+      "native-country=El-Salvador",
+      "native-country=England",
+      "native-country=France",
+      "native-country=Germany",
+      "native-country=Greece",
+      "native-country=Guatemala",
+      "native-country=Haiti",
+      "native-country=Holand-Netherlands",
+      "native-country=Honduras",
+      "native-country=Hong",
+      "native-country=Hungary",
+      "native-country=India",
+      "native-country=Iran",
+      "native-country=Ireland",
+      "native-country=Italy",
+      "native-country=Jamaica",
+      "native-country=Japan",
+      "native-country=Laos",
+      "native-country=Mexico",
+      "native-country=Nicaragua",
+      "native-country=Outlying-US(Guam-USVI-etc)",
+      "native-country=Peru",
+      "native-country=Philippines",
+      "native-country=Poland",
+      "native-country=Portugal",
+      "native-country=Puerto-Rico",
+      "native-country=Scotland",
+      "native-country=South",
+      "native-country=Taiwan",
+      "native-country=Thailand",
+      "native-country=Trinadad&Tobago",
+      "native-country=United-States",
+      "native-country=Vietnam",
+      "native-country=Yugoslavia"
+    ],
+    "unknown_categories": "all-zero block",
+    "missing_category": "<missing>"
+  },
+  "target_definition": "income >50K versus <=50K",
+  "order_sha256": {
+    "0": "679b4a0322dc9ff80b59b2ac640e53aa688ddeb05ddeda55855f0afb0b90314e",
+    "1": "85bd67a05e60493ef9c2cbb1ae96731da05081576c8eee3ba3b0c149c1028ee7",
+    "2": "f1be13d241f8ea026bf6850d9f4ea20ee6cc651e5e33fd21b2941b247b701779"
+  },
+  "adam_tuning": {
+    "selection": "one shared peak learning rate minimizing mean final LAST-ITERATE VALIDATION logistic loss across all seeds",
+    "selection_split": "validation",
+    "selection_metric": "logistic_loss",
+    "tie_break": "mean final last-iterate validation classification error, then smaller learning rate",
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "iterations": 26048,
+    "best": {
+      "lr": 0.1,
+      "completed_seeds": 3,
+      "eligible": true,
+      "mean_training_error_pct": 14.788083538083537,
+      "std_training_error_pct": 0.06920975267705842,
+      "mean_training_logistic_loss": 0.3183580908907035,
+      "mean_validation_error_pct": 15.092891140795334,
+      "mean_validation_logistic_loss": 0.33185920644991646,
+      "directory": "adam_tuning/lr_0.1"
+    },
+    "candidates": [
+      {
+        "lr": 0.0001,
+        "completed_seeds": 3,
+        "eligible": true,
+        "mean_training_error_pct": 24.08246314496315,
+        "std_training_error_pct": 3.3993498887762956e-15,
+        "mean_training_logistic_loss": 0.5265123019991084,
+        "mean_validation_error_pct": 24.074927068939044,
+        "mean_validation_logistic_loss": 0.5269680796537619,
+        "directory": "adam_tuning/lr_0.0001"
+      },
+      {
+        "lr": 0.001,
+        "completed_seeds": 3,
+        "eligible": true,
+        "mean_training_error_pct": 17.609797297297295,
+        "std_training_error_pct": 0.10604443578726302,
+        "mean_training_logistic_loss": 0.3893840590175682,
+        "mean_validation_error_pct": 17.56487025948104,
+        "mean_validation_logistic_loss": 0.39208794433078836,
+        "directory": "adam_tuning/lr_0.001"
+      },
+      {
+        "lr": 0.01,
+        "completed_seeds": 3,
+        "eligible": true,
+        "mean_training_error_pct": 15.955159705159705,
+        "std_training_error_pct": 0.017592812096728364,
+        "mean_training_logistic_loss": 0.33969038515873534,
+        "mean_validation_error_pct": 16.20349045498746,
+        "mean_validation_logistic_loss": 0.34874211192991794,
+        "directory": "adam_tuning/lr_0.01"
+      },
+      {
+        "lr": 0.0316227766017,
+        "completed_seeds": 3,
+        "eligible": true,
+        "mean_training_error_pct": 15.155354217854219,
+        "std_training_error_pct": 0.028814317795857254,
+        "mean_training_logistic_loss": 0.3246894148305837,
+        "mean_validation_error_pct": 15.410205230564515,
+        "mean_validation_logistic_loss": 0.3361715282385283,
+        "directory": "adam_tuning/lr_0.0316227766017"
+      },
+      {
+        "lr": 0.1,
+        "completed_seeds": 3,
+        "eligible": true,
+        "mean_training_error_pct": 14.788083538083537,
+        "std_training_error_pct": 0.06920975267705842,
+        "mean_training_logistic_loss": 0.3183580908907035,
+        "mean_validation_error_pct": 15.092891140795334,
+        "mean_validation_logistic_loss": 0.33185920644991646,
+        "directory": "adam_tuning/lr_0.1"
+      },
+      {
+        "lr": 0.316227766017,
+        "completed_seeds": 3,
+        "eligible": true,
+        "mean_training_error_pct": 14.917332104832107,
+        "std_training_error_pct": 0.11570396524381368,
+        "mean_training_logistic_loss": 0.32424078201751066,
+        "mean_validation_error_pct": 15.144070832693588,
+        "mean_validation_logistic_loss": 0.33990213922741375,
+        "directory": "adam_tuning/lr_0.316227766017"
+      },
+      {
+        "lr": 1.0,
+        "completed_seeds": 3,
+        "eligible": true,
+        "mean_training_error_pct": 15.45864045864046,
+        "std_training_error_pct": 0.20315638755949889,
+        "mean_training_logistic_loss": 0.35254522513502967,
+        "mean_validation_error_pct": 15.440913045703466,
+        "mean_validation_logistic_loss": 0.374391038394625,
+        "directory": "adam_tuning/lr_1"
+      },
+      {
+        "lr": 3.0,
+        "completed_seeds": 3,
+        "eligible": true,
+        "mean_training_error_pct": 16.444000819000816,
+        "std_training_error_pct": 0.4863558178839706,
+        "mean_training_logistic_loss": 0.5131700861389361,
+        "mean_validation_error_pct": 16.46450688366856,
+        "mean_validation_logistic_loss": 0.5459230298381142,
+        "directory": "adam_tuning/lr_3"
+      },
+      {
+        "lr": 10.0,
+        "completed_seeds": 3,
+        "eligible": true,
+        "mean_training_error_pct": 17.099201474201475,
+        "std_training_error_pct": 0.7340150271519509,
+        "mean_training_logistic_loss": 1.3539237923953944,
+        "mean_validation_error_pct": 17.273146015660988,
+        "mean_validation_logistic_loss": 1.4623438202750247,
+        "directory": "adam_tuning/lr_10"
+      }
+    ],
+    "initial_grid": [
+      0.0001,
+      0.001,
+      0.01,
+      0.1,
+      1.0,
+      3.0,
+      10.0
+    ],
+    "refinement_rounds": 1
+  }
+}

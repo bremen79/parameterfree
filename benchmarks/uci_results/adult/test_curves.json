@@ -1,0 +1,29 @@
+{
+  "policy": "original Adult train/test partition, identified by original target punctuation",
+  "source": {
+    "uci_id": 2,
+    "name": "Adult",
+    "repository_url": "https://archive.ics.uci.edu/dataset/2/adult",
+    "data_url": "https://archive.ics.uci.edu/static/public/2/data.csv",
+    "dataset_doi": "10.24432/C5XW20",
+    "last_updated": "Tue Sep 24 2024",
+    "client": "ucimlrepo",
+    "client_version": "0.0.7",
+    "target_column": "income",
+    "sha256": "855486fccf2d0b2e5be7581b225fd61478eb03fb7304488ea5b0868ca5215573"
+  },
+  "examples": 16281,
+  "hyperparameters_frozen": true,
+  "evaluation": "saved coefficient checkpoints; no optimizer replay",
+  "hyperparameter_selection": "validation loss only; no test-based tuning or checkpoint selection",
+  "adam_peak_lr": 0.1,
+  "source_sha256": {
+    "run.json": "57ecc2468e86f7ee33722dd01b30d0a7f10732d3ea93ca241320a4738a69a041",
+    "metrics.csv": "221935e668a9e33cb521c8b215086b2955f1ed5b2f97a22ab1bae93dad544b42",
+    "solutions.npz": "acbad6f81989647ba0e63da2968ddbf83a24c2dc8723c1f91e23117bb79741fb",
+    "checkpoints.npz": "5845e4e0723376843e823ee16f660354e7dd6092268c8c9bc3c9bbc1e373e006",
+    "test_metrics.csv": "88297c9ad23d2f060c5645de88df0fa47129a251ac74d453274d1c027f5f6d4a"
+  },
+  "test_curve_metrics_sha256": "c9ea9925b3879001d5ea230bd04515665d2a4e001d0281e161d1c47043e41a32",
+  "replay_matches_original_curves_and_coefficients": true
+}

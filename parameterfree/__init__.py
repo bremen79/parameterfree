@@ -3,7 +3,8 @@
 
 from .cocob import COCOB
 from .kt import KT
-from .ckt import cKT
 from .conic import ConicFTRL
 from .base import BatchedAlgorithm, BatchedOptimizer
 from .coordinatewise import CoordinateWise
+from .pde import PDE
+from .adaptive_pde import AdaptivePDE

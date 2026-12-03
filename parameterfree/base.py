@@ -45,6 +45,7 @@ class BatchedAlgorithm(ABC):
     preserve the rule's zero-round policy for the joint learner.
     """
 
+    supports_coordinatewise = True
     skip_zero_gradients = False
     # Optional execution optimization. Coordinate-wise rules can opt in without
     # changing update(). Vector rules also provide update_vector_blocks() and
@@ -129,6 +130,8 @@ class BatchedOptimizer(Optimizer):
         if not isinstance(algorithm, BatchedAlgorithm):
             raise TypeError('algorithm must implement BatchedAlgorithm')
         self.algorithm = algorithm
+        if coordinatewise and not algorithm.supports_coordinatewise:
+            raise ValueError(type(algorithm).__name__ + " supports vector mode only")
         self.coordinatewise = coordinatewise
         self.error_if_nonfinite = error_if_nonfinite
         self._compile = compile
@@ -267,7 +270,8 @@ class BatchedOptimizer(Optimizer):
         norm_type = float('inf') if self.coordinatewise else 2.0
         # Explicit reductions lower into the compiled graph on both CPU and
         # CUDA; _foreach_norm can remain an opaque eager call (notably Linf).
-        norms = [torch.linalg.vector_norm(gradient, ord=norm_type) for gradient in present]
+        norms = [(torch.linalg.vector_norm(gradient, ord=norm_type) if gradient.numel()
+                  else gradient.new_zeros(())) for gradient in present]
         total = torch.linalg.vector_norm(torch.stack(norms), ord=norm_type)
         coefficient = (self.max_grad_norm / (total + 1e-6)).clamp(max=1)
         if self._foreach:
@@ -303,8 +307,10 @@ class BatchedOptimizer(Optimizer):
                         if (prediction.shape != point.shape or prediction.dtype != point.dtype
                                 or prediction.device != point.device):
                             raise ValueError('BatchedAlgorithm.update must preserve point shape and dtype')
-                        check = (_state_is_finite(candidate) & torch.isfinite(prediction).all()
-                                 & torch.isfinite(gradient).all())
+                        check = torch.isfinite(prediction).all() & torch.isfinite(gradient).all()
+                        state_valid = _state_is_finite(candidate)
+                        if state_valid is not None:
+                            check = check & state_valid
                         extra = self.algorithm.is_valid(candidate)
                         if extra is not None:
                             check = check & extra.all()
@@ -339,8 +345,10 @@ class BatchedOptimizer(Optimizer):
                     if (prediction.shape != point.shape or prediction.dtype != point.dtype
                             or prediction.device != point.device):
                         raise ValueError('BatchedAlgorithm.update must preserve point shape and dtype')
-                    check = (_state_is_finite(candidate) & torch.isfinite(prediction).all()
-                             & torch.isfinite(gradient).all())
+                    check = torch.isfinite(prediction).all() & torch.isfinite(gradient).all()
+                    state_valid = _state_is_finite(candidate)
+                    if state_valid is not None:
+                        check = check & state_valid
                     extra = self.algorithm.is_valid(candidate)
                     if extra is not None:
                         check = check & extra.all()
@@ -452,6 +460,8 @@ class BatchedOptimizer(Optimizer):
             return loss
         gradients, masks = [], []
         missing = any(p.grad is None for p in self._params)
+        if any(p.grad is not None and p.grad.layout != torch.strided for p in self._params):
+            raise RuntimeError('Batched optimizers do not support sparse gradients')
         clipped = iter(self._clip_gradients([p.grad for p in self._params]))
         for group in self.param_groups:
             lr, decay = group['lr'], group['weight_decay']

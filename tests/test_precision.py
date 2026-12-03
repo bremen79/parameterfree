@@ -4,15 +4,16 @@
 """Native parameter precision, including accumulated state and conic solves."""
 
 import copy
+from functools import partial
 import unittest
 
 import torch
 
-from parameterfree import COCOB, KT, cKT, ConicFTRL, CoordinateWise
+from parameterfree import COCOB, KT, ConicFTRL, CoordinateWise
 from parameterfree.conic import _solve_scale_tensor
 
 
-FACTORIES = (COCOB, KT, cKT, ConicFTRL,
+FACTORIES = (COCOB, KT, partial(CoordinateWise, KT), ConicFTRL,
              lambda params: CoordinateWise(ConicFTRL, params))
 
 

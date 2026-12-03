@@ -1,0 +1,462 @@
+{
+  "dataset": "magic training split",
+  "url": "https://archive.ics.uci.edu/dataset/159/magic+gamma+telescope",
+  "download_url": "https://archive.ics.uci.edu/static/public/159/data.csv",
+  "sha256": "1f011d3e725d1b5201eeed4f0f79958299ae485436c28a6d6485284db92b9394",
+  "samples": 19020,
+  "features_without_intercept": 10,
+  "intercept": true,
+  "feature_scale": 2.4226953983306885,
+  "scaling": "FIT-only median imputation, numeric min/max and categorical one-hot encoding; all features including intercept divided by FIT max row L2 norm",
+  "fit_samples": 12172,
+  "validation_samples": 3044,
+  "validation_fraction": 0.2,
+  "split_seed": 42,
+  "split_sha256": "89a5e1676d0d0994855c393d062e1f0962760de1609f7a7ac9b8ba4fa68b9886",
+  "initialization": "all coefficients and intercept zero",
+  "objective": "unregularized mean logistic loss",
+  "average": "non-Adam: official schedule-free evaluation point x; Adam: last iterate",
+  "evaluation": "fit and validation subsets; Adam last, others schedule-free output; no test evaluation; score >= 0 predicts +1",
+  "sampling": "one permutation without replacement; each fit example exactly once; seed controls ordering only",
+  "iterations": 12172,
+  "batch_size": 1,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "eval_points": 60,
+  "device": "cpu",
+  "dtype": "float32",
+  "threads": 1,
+  "torch_version": "2.6.0+cu124",
+  "numpy_version": "2.2.4",
+  "python": "3.12.2",
+  "compile": true,
+  "error_if_nonfinite": true,
+  "schedule_free": true,
+  "optimizer_settings": {
+    "Adam": {
+      "lr": 0.316227766017
+    },
+    "COCOB": {
+      "alpha": 100,
+      "eps": 1e-08
+    },
+    "KT": {
+      "w": 0.0001
+    },
+    "cKT": {
+      "w": 0.0001
+    },
+    "ConicFTRL": {
+      "epsilon": 1,
+      "gamma": 1
+    },
+    "cConicFTRL": {
+      "epsilon": 1,
+      "gamma": 1
+    },
+    "cPDE": {
+      "C": 1
+    },
+    "AdaptivePDE": {
+      "epsilon": 1,
+      "alpha": 1
+    }
+  },
+  "clipping": null,
+  "weight_decay": 0,
+  "lr_schedule": {
+    "Adam": "warmup_cosine",
+    "warmup_fraction": 0.05,
+    "minimum_lr_ratio": 0.0,
+    "others": "constant"
+  },
+  "band": "mean +/- one sample standard deviation across seeds",
+  "runs": [
+    {
+      "optimizer": "COCOB",
+      "seed": 0,
+      "status": "completed",
+      "last_iteration": 12172
+    },
+    {
+      "optimizer": "KT",
+      "seed": 0,
+      "status": "completed",
+      "last_iteration": 12172
+    },
+    {
+      "optimizer": "cKT",
+      "seed": 0,
+      "status": "completed",
+      "last_iteration": 12172
+    },
+    {
+      "optimizer": "ConicFTRL",
+      "seed": 0,
+      "status": "completed",
+      "last_iteration": 12172
+    },
+    {
+      "optimizer": "cConicFTRL",
+      "seed": 0,
+      "status": "completed",
+      "last_iteration": 12172
+    },
+    {
+      "optimizer": "cPDE",
+      "seed": 0,
+      "status": "completed",
+      "last_iteration": 12172
+    },
+    {
+      "optimizer": "COCOB",
+      "seed": 1,
+      "status": "completed",
+      "last_iteration": 12172
+    },
+    {
+      "optimizer": "KT",
+      "seed": 1,
+      "status": "completed",
+      "last_iteration": 12172
+    },
+    {
+      "optimizer": "cKT",
+      "seed": 1,
+      "status": "completed",
+      "last_iteration": 12172
+    },
+    {
+      "optimizer": "ConicFTRL",
+      "seed": 1,
+      "status": "completed",
+      "last_iteration": 12172
+    },
+    {
+      "optimizer": "cConicFTRL",
+      "seed": 1,
+      "status": "completed",
+      "last_iteration": 12172
+    },
+    {
+      "optimizer": "cPDE",
+      "seed": 1,
+      "status": "completed",
+      "last_iteration": 12172
+    },
+    {
+      "optimizer": "COCOB",
+      "seed": 2,
+      "status": "completed",
+      "last_iteration": 12172
+    },
+    {
+      "optimizer": "KT",
+      "seed": 2,
+      "status": "completed",
+      "last_iteration": 12172
+    },
+    {
+      "optimizer": "cKT",
+      "seed": 2,
+      "status": "completed",
+      "last_iteration": 12172
+    },
+    {
+      "optimizer": "ConicFTRL",
+      "seed": 2,
+      "status": "completed",
+      "last_iteration": 12172
+    },
+    {
+      "optimizer": "cConicFTRL",
+      "seed": 2,
+      "status": "completed",
+      "last_iteration": 12172
+    },
+    {
+      "optimizer": "cPDE",
+      "seed": 2,
+      "status": "completed",
+      "last_iteration": 12172
+    },
+    {
+      "optimizer": "Adam",
+      "seed": 0,
+      "status": "completed",
+      "last_iteration": 12172
+    },
+    {
+      "optimizer": "Adam",
+      "seed": 1,
+      "status": "completed",
+      "last_iteration": 12172
+    },
+    {
+      "optimizer": "Adam",
+      "seed": 2,
+      "status": "completed",
+      "last_iteration": 12172
+    },
+    {
+      "optimizer": "AdaptivePDE",
+      "seed": 0,
+      "status": "completed",
+      "last_iteration": 12172
+    },
+    {
+      "optimizer": "AdaptivePDE",
+      "seed": 1,
+      "status": "completed",
+      "last_iteration": 12172
+    },
+    {
+      "optimizer": "AdaptivePDE",
+      "seed": 2,
+      "status": "completed",
+      "last_iteration": 12172
+    }
+  ],
+  "dataset_name": "magic",
+  "one_pass": true,
+  "test_fraction": 0.2,
+  "internal_test_samples": 3804,
+  "test_samples": 3804,
+  "test_policy": "fixed stratified 20% holdout of the full UCI dataset",
+  "uci_id": 159,
+  "source": {
+    "uci_id": 159,
+    "name": "MAGIC Gamma Telescope",
+    "repository_url": "https://archive.ics.uci.edu/dataset/159/magic+gamma+telescope",
+    "data_url": "https://archive.ics.uci.edu/static/public/159/data.csv",
+    "dataset_doi": "10.24432/C52C8B",
+    "last_updated": "Tue Dec 19 2023",
+    "client": "ucimlrepo",
+    "client_version": "0.0.7",
+    "target_column": "class",
+    "sha256": "1f011d3e725d1b5201eeed4f0f79958299ae485436c28a6d6485284db92b9394"
+  },
+  "preprocessing": {
+    "protocol": "uci-fit-minmax-onehot-v1",
+    "numeric": [
+      {
+        "name": "fLength",
+        "median": 37.345150000000004,
+        "minimum": 8.2304,
+        "span": 302.37960000000004
+      },
+      {
+        "name": "fWidth",
+        "median": 17.2163,
+        "minimum": 0.0,
+        "span": 188.8866
+      },
+      {
+        "name": "fSize",
+        "median": 2.7415,
+        "minimum": 1.9468,
+        "span": 3.2327
+      },
+      {
+        "name": "fConc",
+        "median": 0.3531,
+        "minimum": 0.0131,
+        "span": 0.8758
+      },
+      {
+        "name": "fConc1",
+        "median": 0.1957,
+        "minimum": 0.0011,
+        "span": 0.6741
+      },
+      {
+        "name": "fAsym",
+        "median": 3.6984500000000002,
+        "minimum": -457.9161,
+        "span": 1033.1568
+      },
+      {
+        "name": "fM3Long",
+        "median": 15.501100000000001,
+        "minimum": -331.78,
+        "span": 563.226
+      },
+      {
+        "name": "fM3Trans",
+        "median": 0.0,
+        "minimum": -142.5894,
+        "span": 297.4544
+      },
+      {
+        "name": "fAlpha",
+        "median": 17.7119,
+        "minimum": 0.0,
+        "span": 90.0
+      },
+      {
+        "name": "fDist",
+        "median": 192.08625,
+        "minimum": 1.2826,
+        "span": 465.1252
+      }
+    ],
+    "categorical": [],
+    "feature_names": [
+      "fLength",
+      "fWidth",
+      "fSize",
+      "fConc",
+      "fConc1",
+      "fAsym",
+      "fM3Long",
+      "fM3Trans",
+      "fAlpha",
+      "fDist"
+    ],
+    "unknown_categories": "all-zero block",
+    "missing_category": "<missing>"
+  },
+  "target_definition": "gamma signal (g) versus hadron background (h)",
+  "order_sha256": {
+    "0": "894ac2e4a52637465fc096093e0205686923fa9fd20c7546fb68c942dc61a2a3",
+    "1": "336241f036000564df1c2ade772537bd3a9edd90fce24d273bb28747e6c74cac",
+    "2": "72ece74da18c751c3612ab079c2784a02736c739309f77ef040d1be1c3b3e68c"
+  },
+  "adam_tuning": {
+    "selection": "one shared peak learning rate minimizing mean final LAST-ITERATE VALIDATION logistic loss across all seeds",
+    "selection_split": "validation",
+    "selection_metric": "logistic_loss",
+    "tie_break": "mean final last-iterate validation classification error, then smaller learning rate",
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "iterations": 12172,
+    "best": {
+      "lr": 0.316227766017,
+      "completed_seeds": 3,
+      "eligible": true,
+      "mean_training_error_pct": 21.28108226530836,
+      "std_training_error_pct": 0.045247868446320734,
+      "mean_training_logistic_loss": 0.4595711800582652,
+      "mean_validation_error_pct": 20.510293473499782,
+      "mean_validation_logistic_loss": 0.45176420672100176,
+      "directory": "adam_tuning/lr_0.316227766017"
+    },
+    "candidates": [
+      {
+        "lr": 0.0001,
+        "completed_seeds": 3,
+        "eligible": true,
+        "mean_training_error_pct": 35.16266841932303,
+        "std_training_error_pct": 0.0,
+        "mean_training_logistic_loss": 0.6638252075481211,
+        "mean_validation_error_pct": 35.15111695137976,
+        "mean_validation_logistic_loss": 0.6637722785359039,
+        "directory": "adam_tuning/lr_0.0001"
+      },
+      {
+        "lr": 0.001,
+        "completed_seeds": 3,
+        "eligible": true,
+        "mean_training_error_pct": 33.42370467740168,
+        "std_training_error_pct": 0.11971460726472863,
+        "mean_training_logistic_loss": 0.6076146348199286,
+        "mean_validation_error_pct": 33.67279894875164,
+        "mean_validation_logistic_loss": 0.6066331671215545,
+        "directory": "adam_tuning/lr_0.001"
+      },
+      {
+        "lr": 0.01,
+        "completed_seeds": 3,
+        "eligible": true,
+        "mean_training_error_pct": 22.78453280753642,
+        "std_training_error_pct": 0.13382398644835775,
+        "mean_training_logistic_loss": 0.4911830531774118,
+        "mean_validation_error_pct": 21.769601401664477,
+        "mean_validation_logistic_loss": 0.485339711789065,
+        "directory": "adam_tuning/lr_0.01"
+      },
+      {
+        "lr": 0.1,
+        "completed_seeds": 3,
+        "eligible": true,
+        "mean_training_error_pct": 21.407054441888487,
+        "std_training_error_pct": 0.06220734303648017,
+        "mean_training_logistic_loss": 0.46058632094577856,
+        "mean_validation_error_pct": 20.280332895313183,
+        "mean_validation_logistic_loss": 0.45316638108970836,
+        "directory": "adam_tuning/lr_0.1"
+      },
+      {
+        "lr": 0.316227766017,
+        "completed_seeds": 3,
+        "eligible": true,
+        "mean_training_error_pct": 21.28108226530836,
+        "std_training_error_pct": 0.045247868446320734,
+        "mean_training_logistic_loss": 0.4595711800582652,
+        "mean_validation_error_pct": 20.510293473499782,
+        "mean_validation_logistic_loss": 0.45176420672100176,
+        "directory": "adam_tuning/lr_0.316227766017"
+      },
+      {
+        "lr": 1.0,
+        "completed_seeds": 3,
+        "eligible": true,
+        "mean_training_error_pct": 21.32216014897579,
+        "std_training_error_pct": 0.04135082941872404,
+        "mean_training_logistic_loss": 0.4604683910051315,
+        "mean_validation_error_pct": 20.838808585194922,
+        "mean_validation_logistic_loss": 0.4521561495473669,
+        "directory": "adam_tuning/lr_1"
+      },
+      {
+        "lr": 1.73205080757,
+        "completed_seeds": 3,
+        "eligible": true,
+        "mean_training_error_pct": 21.242742907218755,
+        "std_training_error_pct": 0.10940401114819924,
+        "mean_training_logistic_loss": 0.46119698934087444,
+        "mean_validation_error_pct": 20.87166009636443,
+        "mean_validation_logistic_loss": 0.4524309970293456,
+        "directory": "adam_tuning/lr_1.73205080757"
+      },
+      {
+        "lr": 3.0,
+        "completed_seeds": 3,
+        "eligible": true,
+        "mean_training_error_pct": 21.316683097820132,
+        "std_training_error_pct": 0.1980845801295333,
+        "mean_training_logistic_loss": 0.4632555701202589,
+        "mean_validation_error_pct": 20.82785808147175,
+        "mean_validation_logistic_loss": 0.4538451705045505,
+        "directory": "adam_tuning/lr_3"
+      },
+      {
+        "lr": 10.0,
+        "completed_seeds": 3,
+        "eligible": true,
+        "mean_training_error_pct": 21.801402125095848,
+        "std_training_error_pct": 0.2894558059310722,
+        "mean_training_logistic_loss": 0.48125506339547997,
+        "mean_validation_error_pct": 21.901007446342533,
+        "mean_validation_logistic_loss": 0.469551440185578,
+        "directory": "adam_tuning/lr_10"
+      }
+    ],
+    "initial_grid": [
+      0.0001,
+      0.001,
+      0.01,
+      0.1,
+      1.0,
+      3.0,
+      10.0
+    ],
+    "refinement_rounds": 1
+  }
+}

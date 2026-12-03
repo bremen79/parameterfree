@@ -1,0 +1,134 @@
+{
+  "selection": "one shared peak learning rate minimizing mean final LAST-ITERATE VALIDATION logistic loss across all seeds",
+  "selection_split": "validation",
+  "selection_metric": "logistic_loss",
+  "tie_break": "mean final last-iterate validation classification error, then smaller learning rate",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "iterations": 371847,
+  "best": {
+    "lr": 0.0316227766017,
+    "completed_seeds": 3,
+    "eligible": true,
+    "mean_training_error_pct": 24.30453026827342,
+    "std_training_error_pct": 0.04674730722674117,
+    "mean_training_logistic_loss": 0.5177958139589994,
+    "mean_validation_error_pct": 24.129572656927923,
+    "mean_validation_logistic_loss": 0.516826310834174,
+    "directory": "adam_tuning/lr_0.0316227766017"
+  },
+  "candidates": [
+    {
+      "lr": 0.0001,
+      "completed_seeds": 3,
+      "eligible": true,
+      "mean_training_error_pct": 31.107148908018615,
+      "std_training_error_pct": 0.05584187419639758,
+      "mean_training_logistic_loss": 0.6024204650002534,
+      "mean_validation_error_pct": 30.992950524587105,
+      "mean_validation_logistic_loss": 0.601680597909061,
+      "directory": "adam_tuning/lr_0.0001"
+    },
+    {
+      "lr": 0.001,
+      "completed_seeds": 3,
+      "eligible": true,
+      "mean_training_error_pct": 29.016324814596683,
+      "std_training_error_pct": 0.024991965698162765,
+      "mean_training_logistic_loss": 0.5484586790826215,
+      "mean_validation_error_pct": 28.853366608578412,
+      "mean_validation_logistic_loss": 0.5475388195877021,
+      "directory": "adam_tuning/lr_0.001"
+    },
+    {
+      "lr": 0.01,
+      "completed_seeds": 3,
+      "eligible": true,
+      "mean_training_error_pct": 24.434691329139856,
+      "std_training_error_pct": 0.07660541401183836,
+      "mean_training_logistic_loss": 0.519702409454181,
+      "mean_validation_error_pct": 24.27945468757844,
+      "mean_validation_logistic_loss": 0.5188232716719495,
+      "directory": "adam_tuning/lr_0.01"
+    },
+    {
+      "lr": 0.0316227766017,
+      "completed_seeds": 3,
+      "eligible": true,
+      "mean_training_error_pct": 24.30453026827342,
+      "std_training_error_pct": 0.04674730722674117,
+      "mean_training_logistic_loss": 0.5177958139589994,
+      "mean_validation_error_pct": 24.129572656927923,
+      "mean_validation_logistic_loss": 0.516826310834174,
+      "directory": "adam_tuning/lr_0.0316227766017"
+    },
+    {
+      "lr": 0.1,
+      "completed_seeds": 3,
+      "eligible": true,
+      "mean_training_error_pct": 24.421065653346673,
+      "std_training_error_pct": 0.04260532938926513,
+      "mean_training_logistic_loss": 0.5183626239221395,
+      "mean_validation_error_pct": 24.241087756287516,
+      "mean_validation_logistic_loss": 0.5173885977505955,
+      "directory": "adam_tuning/lr_0.1"
+    },
+    {
+      "lr": 0.316227766017,
+      "completed_seeds": 3,
+      "eligible": true,
+      "mean_training_error_pct": 24.45961197302475,
+      "std_training_error_pct": 0.1783541601444432,
+      "mean_training_logistic_loss": 0.5191456745403055,
+      "mean_validation_error_pct": 24.290928910020583,
+      "mean_validation_logistic_loss": 0.5181647477984624,
+      "directory": "adam_tuning/lr_0.316227766017"
+    },
+    {
+      "lr": 1.0,
+      "completed_seeds": 3,
+      "eligible": true,
+      "mean_training_error_pct": 24.47736120859744,
+      "std_training_error_pct": 0.16243826055437596,
+      "mean_training_logistic_loss": 0.5196203028050079,
+      "mean_validation_error_pct": 24.258299089950732,
+      "mean_validation_logistic_loss": 0.5185964544094412,
+      "directory": "adam_tuning/lr_1"
+    },
+    {
+      "lr": 3.0,
+      "completed_seeds": 3,
+      "eligible": true,
+      "mean_training_error_pct": 24.58448412026093,
+      "std_training_error_pct": 0.03289321722361137,
+      "mean_training_logistic_loss": 0.5202832934566132,
+      "mean_validation_error_pct": 24.30061028520614,
+      "mean_validation_logistic_loss": 0.5193270095341961,
+      "directory": "adam_tuning/lr_3"
+    },
+    {
+      "lr": 10.0,
+      "completed_seeds": 3,
+      "eligible": true,
+      "mean_training_error_pct": 25.139102910605704,
+      "std_training_error_pct": 0.0533210002238265,
+      "mean_training_logistic_loss": 0.5276047640365714,
+      "mean_validation_error_pct": 24.93025824171884,
+      "mean_validation_logistic_loss": 0.527877528589321,
+      "directory": "adam_tuning/lr_10"
+    }
+  ],
+  "initial_grid": [
+    0.0001,
+    0.001,
+    0.01,
+    0.1,
+    1.0,
+    3.0,
+    10.0
+  ],
+  "refinement_rounds": 1
+}

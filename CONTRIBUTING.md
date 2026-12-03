@@ -13,6 +13,51 @@ to run the public example tests as well. Tests for the optional local profiler
 are skipped when that development tool is absent from the checkout or source
 distribution.
 
+Install `python -m pip install -e '.[schedulefree]'` to run the optional official
+Schedule-Free integration tests as well. Those tests use the external reference
+wrapper directly; no wrapper implementation is vendored in this repository.
+
+## Running benchmarks
+
+Run the UCI suite from the repository root of a checkout containing
+`benchmarks/`. These experiment tools are not included in the PyPI package.
+
+```bash
+python -m pip install -e '.[schedulefree]' numpy matplotlib ucimlrepo
+python -m benchmarks.one_pass_uci --prepare-only
+TORCHINDUCTOR_COMPILE_THREADS=1 python -m benchmarks.one_pass_uci --compile
+```
+
+Preparation downloads the datasets through `ucimlrepo` and saves their splits
+and preprocessing without training. The full command runs Adult, Skin,
+Covertype, Bank, Credit Default and MAGIC with three ordering seeds, tunes
+Adam on validation loss, and generates training/test figures. It runs on CPU;
+`--compile` requires PyTorch 2 or newer. Omit that flag for eager execution.
+The compiler-worker limit reduces peak memory on laptops. The full suite
+includes multiple Adam candidates, so allow longer than a single training pass.
+Test curves are evaluated from saved coefficient checkpoints after selection,
+without a second training pass.
+
+Select datasets with `--datasets adult bank magic`. Repeating a command
+resumes matching results and skips completed optimizer/seed pairs in both the
+comparison and Adam tuning. Adding an optimizer computes only its missing runs;
+removing one drops its records and retains the others, including verified test curves.
+An interrupted, unsaved pair restarts its own pass;
+the other completed pairs are retained. Keep execution
+settings, including `--compile`, consistent when resuming. For a fresh run,
+including after changing optimizer code, choose a new output directory:
+
+```bash
+TORCHINDUCTOR_COMPILE_THREADS=1 python -m benchmarks.one_pass_uci --compile --output-dir benchmarks/uci_results_new
+```
+
+By default, ignored downloads are in `benchmarks/data/uci/`; results, plots
+and compact reproducibility records are in `benchmarks/uci_results/`.
+`--compact-only` removes redundant files from verified results without
+training. Use `--help` for all options and run
+`python -m unittest benchmarks.test_uci -v` for the benchmark tests.
+The checkout's `benchmarks/ONE_PASS.md` documents the full protocol and outputs.
+
 ## Adding algorithms
 
 Implement [BatchedAlgorithm](parameterfree/base.py), then use the same rule in
@@ -46,6 +91,7 @@ each with the same leading learner dimension. `update` returns new state and
 points without modifying its inputs; preserve shapes, dtypes, devices, and
 dictionary keys. Keep constructor options in `config` so
 `type(rule)(**rule.config)` recreates the rule on checkpoint restoration.
+Set `supports_coordinatewise=False` for a vector-only construction.
 Set `skip_zero_gradients=True` for a zero-round no-op policy. An optional
 `is_valid(state)` can return a boolean per learner for additional checks.
 
@@ -66,23 +112,3 @@ A coordinate-wise rule can supply
 and prediction lists for the active tensors. The adapter masks zero coordinates
 when `skip_zero_gradients=True`. KT provides both examples; rules
 without these hooks retain their existing update method.
-
-## Publishing a release
-
-Normal commits and pushes run tests without uploading to PyPI. Publishing a
-GitHub Release with a tag such as `v0.0.2` runs the test suite, builds and checks
-the distributions, and uploads them to PyPI. The tag must match the version in
-`setup.py`; tagging a commit without publishing a GitHub Release does not upload.
-
-One-time setup: create the GitHub environment `pypi`, then add a GitHub Trusted
-Publisher in the existing `parameterfree` project's PyPI publishing settings:
-
-| Field | Value |
-| --- | --- |
-| Owner | `bremen79` |
-| Repository | `parameterfree` |
-| Workflow filename | `publish.yml` |
-| Environment | `pypi` |
-
-No API token is needed. For each release, update and commit the version in
-`setup.py`, then publish a GitHub Release with the matching `v`-prefixed tag.

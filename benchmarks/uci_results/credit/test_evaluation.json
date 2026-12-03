@@ -1,0 +1,21 @@
+{
+  "policy": "fixed stratified 20% holdout of the full UCI dataset",
+  "source": {
+    "uci_id": 350,
+    "name": "Default of Credit Card Clients",
+    "repository_url": "https://archive.ics.uci.edu/dataset/350/default+of+credit+card+clients",
+    "data_url": "https://archive.ics.uci.edu/static/public/350/data.csv",
+    "dataset_doi": "10.24432/C55S3H",
+    "last_updated": "Fri Mar 29 2024",
+    "client": "ucimlrepo",
+    "client_version": "0.0.7",
+    "target_column": "Y",
+    "sha256": "bb502a3d2cafd99c8a6d008161be72e94f3e4a9065853052c585bcb4ff5abce4"
+  },
+  "examples": 6000,
+  "selection": "mean final validation logistic loss",
+  "feature_scale_from_fit_only": 3.100586175918579,
+  "peak_lr": 0.1,
+  "model_policy": "fit subset only; no refit after selection",
+  "one_pass": true
+}

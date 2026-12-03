@@ -1,6 +1,8 @@
 # Copyright (c) 2023, 2024, 2026 Francesco Orabona
 # Licensed under the MIT License. See LICENSE in the project root.
 
+import math
+
 import torch
 from torch.optim.optimizer import Optimizer
 
@@ -30,11 +32,11 @@ class COCOB(Optimizer):
 
     def __init__(self, params, alpha: float = 100, eps: float = 1e-8, weight_decay: float = 0,
                  error_if_nonfinite: bool = True, compile: bool = False, foreach=None):
-        if not 0.0 <= eps:
+        if not math.isfinite(eps) or eps < 0:
             raise ValueError("Invalid epsilon value: {}".format(eps))
-        if not 0.0 <= alpha:
+        if not math.isfinite(alpha) or alpha < 0:
             raise ValueError("Invalid alpha value: {}".format(alpha))
-        if not 0.0 <= weight_decay:
+        if not math.isfinite(weight_decay) or weight_decay < 0:
             raise ValueError(
                 "Invalid weight_decay value: {}".format(weight_decay))
 
@@ -63,20 +65,33 @@ class COCOB(Optimizer):
             raise ValueError('foreach=True requires PyTorch tensor-list operators')
         self._foreach = (homogeneous and available and all(p.is_cuda for p in parameters)) if foreach is None else foreach
 
+    def add_param_group(self, param_group):
+        for name in ('lr', 'weight_decay'):
+            value = param_group.get(name, self.defaults[name])
+            if not math.isfinite(value) or value < 0:
+                raise ValueError('Invalid {} value: {}'.format(name, value))
+        super().add_param_group(param_group)
+
     def state_dict(self):
         state = super().state_dict()
         state['cocob'] = dict(alpha=self._alpha, eps=self._eps)
         return state
 
     def load_state_dict(self, state_dict):
-        # Old checkpoints omitted these options. In that case retain the
-        # constructor values; the original values cannot be recovered.
-        config = state_dict.get('cocob', dict(alpha=self._alpha, eps=self._eps))
+        config = state_dict.get('cocob')
+        if config is None:
+            raise ValueError('Missing COCOB configuration; older checkpoints are unsupported')
         alpha, eps = config['alpha'], config['eps']
-        if not 0.0 <= alpha or not 0.0 <= eps:
+        if not math.isfinite(alpha) or alpha < 0 or not math.isfinite(eps) or eps < 0:
             raise ValueError('Invalid COCOB checkpoint configuration')
         super().load_state_dict(state_dict)
         self._alpha, self._eps = alpha, eps
+
+    def _use_scaled_denominator(self, dtype):
+        # alpha >= 2 makes (N + L) / alpha representable whenever N and L
+        # are finite. Keep alpha's reciprocal and L / alpha normal as well.
+        limits = torch.finfo(dtype)
+        return 2 <= self._alpha <= 1 / limits.tiny and self._eps / self._alpha >= limits.tiny
 
     @torch.no_grad()
     def step(self, closure = None):
@@ -90,10 +105,13 @@ class COCOB(Optimizer):
             with torch.enable_grad():
                 loss = closure()
         
-        points, gradients, states = [], [], []
+        points, gradients, states, initializations = [], [], [], []
         
         for group in self.param_groups:
             lr = group['lr']
+            decay = group['weight_decay']
+            if not math.isfinite(lr) or lr < 0 or not math.isfinite(decay) or decay < 0:
+                raise ValueError('lr and weight_decay must be finite and nonnegative')
             for p in group['params']:
                 if p.grad is None:
                     continue
@@ -101,10 +119,14 @@ class COCOB(Optimizer):
                 if grad.is_sparse:
                     raise RuntimeError('COCOB does not support sparse gradients')
 
-                state = self.state[p]
+                state = self.state.get(p, {})
 
                 # State initialization
-                if len(state) == 0:
+                # Wrappers may already have stored their own buffers here.
+                if 'sum_negative_gradients' not in state:
+                    # Stage initialization: a checked rejection must leave even
+                    # a first-step checkpoint (and wrapper-owned state) intact.
+                    state = dict(state)
                     # Sum of the negative gradients
                     state['sum_negative_gradients'] = torch.zeros_like(p).detach()
                     # Sum of the absolute values of the stochastic subgradients
@@ -115,6 +137,7 @@ class COCOB(Optimizer):
                     state['reward'] = torch.zeros_like(p).detach()
                     # We need to save the initial point because this is a FTRL-based algorithm
                     state['x0'] = torch.clone(p.data).detach()
+                    initializations.append((p, state))
 
                 if group['weight_decay'] != 0:
                     grad = grad.add(p, alpha=group['weight_decay'])
@@ -136,6 +159,8 @@ class COCOB(Optimizer):
                 point.copy_(prediction)
         for state, candidate in zip(states, candidates):
             state.update(candidate)
+        for point, state in initializations:
+            self.state[point].update(state)
         return loss
 
     def _functional_step(self, points, gradients, states):
@@ -152,8 +177,24 @@ class COCOB(Optimizer):
             norm_sum = state['grad_norm_sum'] + abs_grad
             reward = torch.addcmul(state['reward'], gradient,
                                    point - state['x0'], value=-1).clamp_min(0)
-            denominator = torch.maximum(norm_sum + scale, scale * self._alpha) * scale
-            prediction = (reward + scale) * negative_sum / denominator + state['x0']
+            if self._use_scaled_denominator(scale.dtype):
+                # (R/L + 1) * (S / max((N+L)/alpha, L)) / alpha.
+                # Scaling both addends first avoids overflow. Only two tensor
+                # divisions remain; 1/alpha is a shared Python constant. Unlike
+                # 1/L, its reciprocal cannot underflow for very large gradients.
+                inverse_alpha = 1 / self._alpha
+                denominator = torch.maximum(norm_sum * inverse_alpha + scale * inverse_alpha, scale)
+                prediction = ((reward / scale + 1) *
+                              ((negative_sum / denominator) * inverse_alpha) + state['x0'])
+            else:
+                # Normalize before multiplying: forming scale**2 or alpha*scale
+                # can underflow/overflow although the normalized update is finite.
+                # A never-observed coordinate with eps=0 has zero reward and sum.
+                safe_scale = torch.where(scale > 0, scale, torch.ones_like(scale))
+                denominator = torch.maximum(norm_sum / safe_scale + 1,
+                                             torch.ones_like(scale) * self._alpha)
+                prediction = ((reward / safe_scale + 1) *
+                              ((negative_sum / safe_scale) / denominator) + state['x0'])
             candidate = dict(sum_negative_gradients=negative_sum,
                              grad_norm_sum=norm_sum, L=scale, reward=reward,
                              x0=state['x0'])
@@ -181,10 +222,22 @@ class COCOB(Optimizer):
         rewards = torch._foreach_addcmul([state['reward'] for state in states], gradients,
                                         torch._foreach_sub(points, anchors), value=-1)
         rewards = torch._foreach_maximum(rewards, 0)
-        denominators = torch._foreach_mul(torch._foreach_maximum(
-            torch._foreach_add(norm_sums, scales), torch._foreach_mul(scales, self._alpha)), scales)
-        predictions = torch._foreach_add(torch._foreach_div(torch._foreach_mul(
-            torch._foreach_add(rewards, scales), negative_sums), denominators), anchors)
+        if all(self._use_scaled_denominator(scale.dtype) for scale in scales):
+            inverse_alpha = 1 / self._alpha
+            denominators = torch._foreach_maximum(torch._foreach_add(
+                torch._foreach_mul(norm_sums, inverse_alpha),
+                torch._foreach_mul(scales, inverse_alpha)), scales)
+            predictions = torch._foreach_add(torch._foreach_mul(
+                torch._foreach_add(torch._foreach_div(rewards, scales), 1),
+                torch._foreach_mul(torch._foreach_div(negative_sums, denominators), inverse_alpha)), anchors)
+        else:
+            safe_scales = [torch.where(scale > 0, scale, torch.ones_like(scale)) for scale in scales]
+            denominators = torch._foreach_maximum(
+                torch._foreach_add(torch._foreach_div(norm_sums, safe_scales), 1),
+                torch._foreach_mul([torch.ones_like(scale) for scale in scales], self._alpha))
+            predictions = torch._foreach_add(torch._foreach_mul(
+                torch._foreach_add(torch._foreach_div(rewards, safe_scales), 1),
+                torch._foreach_div(torch._foreach_div(negative_sums, safe_scales), denominators)), anchors)
         candidates = [dict(sum_negative_gradients=negative_sum, grad_norm_sum=norm_sum,
                            L=scale, reward=reward, x0=anchor)
                       for negative_sum, norm_sum, scale, reward, anchor in

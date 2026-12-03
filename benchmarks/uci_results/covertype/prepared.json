@@ -1,0 +1,38 @@
+{
+  "dataset": "covertype",
+  "uci_id": 31,
+  "samples": 581012,
+  "raw_features": 54,
+  "encoded_features": 54,
+  "fit_samples": 371847,
+  "validation_samples": 92962,
+  "test_samples": 116203,
+  "test_policy": "fixed stratified 20% holdout of the full UCI dataset",
+  "target_definition": "cover type 2 versus all other types",
+  "protocol": "uci-fit-minmax-onehot-v1",
+  "source": {
+    "uci_id": 31,
+    "name": "Covertype",
+    "repository_url": "https://archive.ics.uci.edu/dataset/31/covertype",
+    "data_url": "https://archive.ics.uci.edu/static/public/31/data.csv",
+    "dataset_doi": "10.24432/C50K5N",
+    "last_updated": "Sat Mar 16 2024",
+    "client": "ucimlrepo",
+    "client_version": "0.0.7",
+    "target_column": "Cover_Type",
+    "sha256": "2a7c832f35e843d198b760c3b7f309473fe245ed5b0d86fa5b9dbafbcb15ca2f"
+  },
+  "feature_scale": 2.935230016708374,
+  "train_class_counts": {
+    "negative": 190534,
+    "positive": 181313
+  },
+  "validation_class_counts": {
+    "negative": 47634,
+    "positive": 45328
+  },
+  "test_class_counts": {
+    "negative": 59543,
+    "positive": 56660
+  }
+}

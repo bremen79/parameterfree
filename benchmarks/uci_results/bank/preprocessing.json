@@ -1,0 +1,193 @@
+{
+  "protocol": "uci-fit-minmax-onehot-v1",
+  "numeric": [
+    {
+      "name": "age",
+      "median": 39.0,
+      "minimum": 18.0,
+      "span": 77.0
+    },
+    {
+      "name": "balance",
+      "median": 446.0,
+      "minimum": -8019.0,
+      "span": 106436.0
+    },
+    {
+      "name": "day_of_week",
+      "median": 16.0,
+      "minimum": 1.0,
+      "span": 30.0
+    },
+    {
+      "name": "duration",
+      "median": 179.0,
+      "minimum": 0.0,
+      "span": 3881.0
+    },
+    {
+      "name": "campaign",
+      "median": 2.0,
+      "minimum": 1.0,
+      "span": 62.0
+    },
+    {
+      "name": "pdays",
+      "median": -1.0,
+      "minimum": -1.0,
+      "span": 855.0
+    },
+    {
+      "name": "previous",
+      "median": 0.0,
+      "minimum": 0.0,
+      "span": 275.0
+    }
+  ],
+  "categorical": [
+    {
+      "name": "job",
+      "levels": [
+        "<missing>",
+        "admin.",
+        "blue-collar",
+        "entrepreneur",
+        "housemaid",
+        "management",
+        "retired",
+        "self-employed",
+        "services",
+        "student",
+        "technician",
+        "unemployed"
+      ]
+    },
+    {
+      "name": "marital",
+      "levels": [
+        "divorced",
+        "married",
+        "single"
+      ]
+    },
+    {
+      "name": "education",
+      "levels": [
+        "<missing>",
+        "primary",
+        "secondary",
+        "tertiary"
+      ]
+    },
+    {
+      "name": "default",
+      "levels": [
+        "no",
+        "yes"
+      ]
+    },
+    {
+      "name": "housing",
+      "levels": [
+        "no",
+        "yes"
+      ]
+    },
+    {
+      "name": "loan",
+      "levels": [
+        "no",
+        "yes"
+      ]
+    },
+    {
+      "name": "contact",
+      "levels": [
+        "<missing>",
+        "cellular",
+        "telephone"
+      ]
+    },
+    {
+      "name": "month",
+      "levels": [
+        "apr",
+        "aug",
+        "dec",
+        "feb",
+        "jan",
+        "jul",
+        "jun",
+        "mar",
+        "may",
+        "nov",
+        "oct",
+        "sep"
+      ]
+    },
+    {
+      "name": "poutcome",
+      "levels": [
+        "<missing>",
+        "failure",
+        "other",
+        "success"
+      ]
+    }
+  ],
+  "feature_names": [
+    "age",
+    "balance",
+    "day_of_week",
+    "duration",
+    "campaign",
+    "pdays",
+    "previous",
+    "job=<missing>",
+    "job=admin.",
+    "job=blue-collar",
+    "job=entrepreneur",
+    "job=housemaid",
+    "job=management",
+    "job=retired",
+    "job=self-employed",
+    "job=services",
+    "job=student",
+    "job=technician",
+    "job=unemployed",
+    "marital=divorced",
+    "marital=married",
+    "marital=single",
+    "education=<missing>",
+    "education=primary",
+    "education=secondary",
+    "education=tertiary",
+    "default=no",
+    "default=yes",
+    "housing=no",
+    "housing=yes",
+    "loan=no",
+    "loan=yes",
+    "contact=<missing>",
+    "contact=cellular",
+    "contact=telephone",
+    "month=apr",
+    "month=aug",
+    "month=dec",
+    "month=feb",
+    "month=jan",
+    "month=jul",
+    "month=jun",
+    "month=mar",
+    "month=may",
+    "month=nov",
+    "month=oct",
+    "month=sep",
+    "poutcome=<missing>",
+    "poutcome=failure",
+    "poutcome=other",
+    "poutcome=success"
+  ],
+  "unknown_categories": "all-zero block",
+  "missing_category": "<missing>"
+}

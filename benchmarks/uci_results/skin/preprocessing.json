@@ -1,0 +1,31 @@
+{
+  "protocol": "uci-fit-minmax-onehot-v1",
+  "numeric": [
+    {
+      "name": "B",
+      "median": 139.0,
+      "minimum": 0.0,
+      "span": 255.0
+    },
+    {
+      "name": "G",
+      "median": 153.0,
+      "minimum": 0.0,
+      "span": 255.0
+    },
+    {
+      "name": "R",
+      "median": 128.0,
+      "minimum": 0.0,
+      "span": 255.0
+    }
+  ],
+  "categorical": [],
+  "feature_names": [
+    "B",
+    "G",
+    "R"
+  ],
+  "unknown_categories": "all-zero block",
+  "missing_category": "<missing>"
+}

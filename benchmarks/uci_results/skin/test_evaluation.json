@@ -1,0 +1,21 @@
+{
+  "policy": "fixed stratified 20% holdout of the full UCI dataset",
+  "source": {
+    "uci_id": 229,
+    "name": "Skin Segmentation",
+    "repository_url": "https://archive.ics.uci.edu/dataset/229/skin+segmentation",
+    "data_url": "https://archive.ics.uci.edu/static/public/229/data.csv",
+    "dataset_doi": "10.24432/C5T30C",
+    "last_updated": "Tue Apr 09 2024",
+    "client": "ucimlrepo",
+    "client_version": "0.0.7",
+    "target_column": "y",
+    "sha256": "14aeb5928c4acebe34dc069c6c05503fd0073cb38dff22c5854318e005b8d5fe"
+  },
+  "examples": 49012,
+  "selection": "mean final validation logistic loss",
+  "feature_scale_from_fit_only": 2.0,
+  "peak_lr": 0.0316227766017,
+  "model_policy": "fit subset only; no refit after selection",
+  "one_pass": true
+}

@@ -4,12 +4,13 @@
 """Multi-tensor updates must preserve the ordinary execution semantics."""
 
 import copy
+from functools import partial
 import unittest
 from unittest.mock import patch
 
 import torch
 
-from parameterfree import COCOB, KT, cKT, CoordinateWise
+from parameterfree import COCOB, KT, CoordinateWise
 
 
 class ForeachTests(unittest.TestCase):
@@ -61,7 +62,7 @@ class ForeachTests(unittest.TestCase):
             torch.testing.assert_close(p, q)
 
     def test_matches_per_tensor_updates_and_checkpoints(self):
-        for factory in (COCOB, KT, cKT, lambda params, **kwargs: CoordinateWise(KT, params, **kwargs)):
+        for factory in (COCOB, KT, lambda params, **kwargs: CoordinateWise(KT, params, **kwargs)):
             for dtype in (torch.float32, torch.float64):
                 for checked in (True, False):
                     with self.subTest(factory=factory, dtype=dtype, checked=checked):
@@ -70,7 +71,7 @@ class ForeachTests(unittest.TestCase):
     @unittest.skipUnless(hasattr(torch, 'compile'), 'torch.compile is unavailable')
     def test_fullgraph_capture(self):
         compiler = torch.compile
-        for factory in (COCOB, KT, cKT):
+        for factory in (COCOB, KT, partial(CoordinateWise, KT)):
             for checked in (True, False):
                 with self.subTest(factory=factory, checked=checked):
                     torch._dynamo.reset()
@@ -78,7 +79,7 @@ class ForeachTests(unittest.TestCase):
                         self.compare(factory, torch.float64, checked, compiled=True)
 
     def test_nonfinite_updates_are_rejected_before_commit(self):
-        for factory in (COCOB, KT, cKT):
+        for factory in (COCOB, KT, partial(CoordinateWise, KT)):
             params = self.parameters()
             opt = factory(params, foreach=True)
             for p in params:
@@ -97,7 +98,7 @@ class ForeachTests(unittest.TestCase):
 
     def test_nonuniform_coordinate_clocks(self):
         p = torch.nn.Parameter(torch.ones(3))
-        opt = cKT([p], foreach=True)
+        opt = CoordinateWise(KT, [p], foreach=True)
         state = opt.state_dict()
         state['state']['learner']['t'] = torch.tensor([2, 5, 8])
         opt.load_state_dict(state)

@@ -1,0 +1,21 @@
+{
+  "policy": "fixed stratified 20% holdout of the full UCI dataset",
+  "source": {
+    "uci_id": 222,
+    "name": "Bank Marketing",
+    "repository_url": "https://archive.ics.uci.edu/dataset/222/bank+marketing",
+    "data_url": "https://archive.ics.uci.edu/static/public/222/data.csv",
+    "dataset_doi": "10.24432/C5K306",
+    "last_updated": "Fri Aug 18 2023",
+    "client": "ucimlrepo",
+    "client_version": "0.0.7",
+    "target_column": "y",
+    "sha256": "44a50c8b4551593ec6144a5d7e4d752a88c7cc38872a03029412e882980beaca"
+  },
+  "examples": 9043,
+  "selection": "mean final validation logistic loss",
+  "feature_scale_from_fit_only": 3.523200273513794,
+  "peak_lr": 0.1,
+  "model_policy": "fit subset only; no refit after selection",
+  "one_pass": true
+}

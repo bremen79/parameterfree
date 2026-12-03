@@ -1,0 +1,29 @@
+{
+  "policy": "fixed stratified 20% holdout of the full UCI dataset",
+  "source": {
+    "uci_id": 229,
+    "name": "Skin Segmentation",
+    "repository_url": "https://archive.ics.uci.edu/dataset/229/skin+segmentation",
+    "data_url": "https://archive.ics.uci.edu/static/public/229/data.csv",
+    "dataset_doi": "10.24432/C5T30C",
+    "last_updated": "Tue Apr 09 2024",
+    "client": "ucimlrepo",
+    "client_version": "0.0.7",
+    "target_column": "y",
+    "sha256": "14aeb5928c4acebe34dc069c6c05503fd0073cb38dff22c5854318e005b8d5fe"
+  },
+  "examples": 49012,
+  "hyperparameters_frozen": true,
+  "evaluation": "saved coefficient checkpoints; no optimizer replay",
+  "hyperparameter_selection": "validation loss only; no test-based tuning or checkpoint selection",
+  "adam_peak_lr": 0.0316227766017,
+  "source_sha256": {
+    "run.json": "06c8ba370c92a8487da6067e3c519e5729361e4a9ef7fd4f15188d28ec1c0afc",
+    "metrics.csv": "bf5a1192c6c9103397437f7354654b6f7891a257c237677c83ef5fe427ba153a",
+    "solutions.npz": "4b5bd41d63917c987170210db1de87392b18a9648648e326859ec3cdb0edd146",
+    "checkpoints.npz": "1970f33b086541a8e25af7dbd21d5ddf12af27d20a34ac0c7c40f20dc79155f1",
+    "test_metrics.csv": "b3f7e48a6b67ba4f34f57a1c0b0a64bb1687396003c206b3f035b4039449b67f"
+  },
+  "test_curve_metrics_sha256": "a7a3ae10def521e0709168c4eebae0215e604133e31f65feb6d34ae0e893a4e8",
+  "replay_matches_original_curves_and_coefficients": true
+}

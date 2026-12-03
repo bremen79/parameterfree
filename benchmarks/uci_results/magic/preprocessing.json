@@ -1,0 +1,80 @@
+{
+  "protocol": "uci-fit-minmax-onehot-v1",
+  "numeric": [
+    {
+      "name": "fLength",
+      "median": 37.345150000000004,
+      "minimum": 8.2304,
+      "span": 302.37960000000004
+    },
+    {
+      "name": "fWidth",
+      "median": 17.2163,
+      "minimum": 0.0,
+      "span": 188.8866
+    },
+    {
+      "name": "fSize",
+      "median": 2.7415,
+      "minimum": 1.9468,
+      "span": 3.2327
+    },
+    {
+      "name": "fConc",
+      "median": 0.3531,
+      "minimum": 0.0131,
+      "span": 0.8758
+    },
+    {
+      "name": "fConc1",
+      "median": 0.1957,
+      "minimum": 0.0011,
+      "span": 0.6741
+    },
+    {
+      "name": "fAsym",
+      "median": 3.6984500000000002,
+      "minimum": -457.9161,
+      "span": 1033.1568
+    },
+    {
+      "name": "fM3Long",
+      "median": 15.501100000000001,
+      "minimum": -331.78,
+      "span": 563.226
+    },
+    {
+      "name": "fM3Trans",
+      "median": 0.0,
+      "minimum": -142.5894,
+      "span": 297.4544
+    },
+    {
+      "name": "fAlpha",
+      "median": 17.7119,
+      "minimum": 0.0,
+      "span": 90.0
+    },
+    {
+      "name": "fDist",
+      "median": 192.08625,
+      "minimum": 1.2826,
+      "span": 465.1252
+    }
+  ],
+  "categorical": [],
+  "feature_names": [
+    "fLength",
+    "fWidth",
+    "fSize",
+    "fConc",
+    "fConc1",
+    "fAsym",
+    "fM3Long",
+    "fM3Trans",
+    "fAlpha",
+    "fDist"
+  ],
+  "unknown_categories": "all-zero block",
+  "missing_category": "<missing>"
+}

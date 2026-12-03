@@ -1,0 +1,38 @@
+{
+  "dataset": "adult",
+  "uci_id": 2,
+  "samples": 48842,
+  "raw_features": 14,
+  "encoded_features": 108,
+  "fit_samples": 26048,
+  "validation_samples": 6513,
+  "test_samples": 16281,
+  "test_policy": "original Adult train/test partition, identified by original target punctuation",
+  "target_definition": "income >50K versus <=50K",
+  "protocol": "uci-fit-minmax-onehot-v1",
+  "source": {
+    "uci_id": 2,
+    "name": "Adult",
+    "repository_url": "https://archive.ics.uci.edu/dataset/2/adult",
+    "data_url": "https://archive.ics.uci.edu/static/public/2/data.csv",
+    "dataset_doi": "10.24432/C5XW20",
+    "last_updated": "Tue Sep 24 2024",
+    "client": "ucimlrepo",
+    "client_version": "0.0.7",
+    "target_column": "income",
+    "sha256": "855486fccf2d0b2e5be7581b225fd61478eb03fb7304488ea5b0868ca5215573"
+  },
+  "feature_scale": 3.4256577491760254,
+  "train_class_counts": {
+    "negative": 19775,
+    "positive": 6273
+  },
+  "validation_class_counts": {
+    "negative": 4945,
+    "positive": 1568
+  },
+  "test_class_counts": {
+    "negative": 12435,
+    "positive": 3846
+  }
+}

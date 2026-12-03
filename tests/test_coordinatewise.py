@@ -7,7 +7,7 @@ import unittest
 
 import torch
 
-from parameterfree import BatchedAlgorithm, BatchedOptimizer, CoordinateWise, KT, cKT, ConicFTRL
+from parameterfree import BatchedAlgorithm, BatchedOptimizer, CoordinateWise, KT, ConicFTRL
 
 
 class MomentumRule(BatchedAlgorithm):
@@ -24,7 +24,53 @@ class MomentumRule(BatchedAlgorithm):
         return {'momentum': {'velocity': velocity}}, point - self.config['rate'] * velocity
 
 
+class ClockRule(BatchedAlgorithm):
+    """An extensible rule may have integer state and no floating state leaves."""
+
+    supports_tensor_lists = True
+    vector_point_state_keys = ('t',)
+
+    def __init__(self):
+        self.config = {}
+
+    def init_state(self, point):
+        return dict(t=torch.zeros_like(point, dtype=torch.int64))
+
+    def update(self, state, point, gradient):
+        t = state['t'] + 1
+        return dict(t=t), point - gradient / t.to(point.dtype)
+
+    def update_coordinate_blocks(self, states, points, gradients):
+        updates = [self.update(state, point, gradient)
+                   for state, point, gradient in zip(states, points, gradients)]
+        return [state for state, point in updates], [point for state, point in updates]
+
+    update_vector_blocks = update_coordinate_blocks
+
+
 class CoordinateWiseTests(unittest.TestCase):
+    def test_integer_only_rule_state_in_direct_and_foreach_paths(self):
+        for coordinatewise in (False, True):
+            p = torch.nn.Parameter(torch.tensor([1., -2.]))
+            q = torch.nn.Parameter(p.detach().clone())
+            factory = (lambda params, **kw: BatchedOptimizer(params, ClockRule(),
+                                                            coordinatewise=coordinatewise, **kw))
+            actual, reference = factory([p], foreach=True), factory([q], foreach=False)
+            for gradient in ([.1, -.2], [0., 0.], None, [-.3, .4]):
+                p.grad = None if gradient is None else torch.tensor(gradient)
+                q.grad = None if p.grad is None else p.grad.clone()
+                actual.step()
+                reference.step()
+                torch.testing.assert_close(p, q, rtol=0, atol=0)
+                torch.testing.assert_close(actual.learner_state['t'], reference.learner_state['t'])
+            before = p.detach().clone()
+            counter = actual.learner_state['t'].clone()
+            p.grad = torch.full_like(p, float('nan'))
+            with self.assertRaisesRegex(RuntimeError, 'non-finite'):
+                actual.step()
+            torch.testing.assert_close(p, before, rtol=0, atol=0)
+            torch.testing.assert_close(actual.learner_state['t'], counter)
+
     def test_matches_independent_scalar_optimizers(self):
         for algorithm, options in ((KT, {'w': 0.2}),
                                    (ConicFTRL, {'epsilon': 0.3, 'gamma': 2.0})):
@@ -120,18 +166,6 @@ class CoordinateWiseTests(unittest.TestCase):
             torch.testing.assert_close(first, point, rtol=0, atol=0)
             for key, value in before.items():
                 torch.testing.assert_close(value[:2], optimizer.learner_state[key][:2], rtol=0, atol=0)
-
-    def test_ckt_is_the_wrapper(self):
-        p = torch.nn.Parameter(torch.ones(3, dtype=torch.float64))
-        q = torch.nn.Parameter(p.detach().clone())
-        old, new = cKT([p]), CoordinateWise(KT, [q])
-        for gradient in ([0.1, 0., -0.2], [0., 0., 0.], [-0.3, 0.2, 0.]):
-            p.grad = torch.tensor(gradient, dtype=p.dtype)
-            q.grad = p.grad.clone()
-            old.step()
-            new.step()
-            torch.testing.assert_close(p, q, rtol=0, atol=0)
-        new.load_state_dict(copy.deepcopy(old.state_dict()))
 
     def test_checkpoint_and_closure(self):
         for algorithm, options in ((KT, {'w': 0.2}),

@@ -1,0 +1,21 @@
+{
+  "policy": "original Adult train/test partition, identified by original target punctuation",
+  "source": {
+    "uci_id": 2,
+    "name": "Adult",
+    "repository_url": "https://archive.ics.uci.edu/dataset/2/adult",
+    "data_url": "https://archive.ics.uci.edu/static/public/2/data.csv",
+    "dataset_doi": "10.24432/C5XW20",
+    "last_updated": "Tue Sep 24 2024",
+    "client": "ucimlrepo",
+    "client_version": "0.0.7",
+    "target_column": "income",
+    "sha256": "855486fccf2d0b2e5be7581b225fd61478eb03fb7304488ea5b0868ca5215573"
+  },
+  "examples": 16281,
+  "selection": "mean final validation logistic loss",
+  "feature_scale_from_fit_only": 3.4256577491760254,
+  "peak_lr": 0.1,
+  "model_policy": "fit subset only; no refit after selection",
+  "one_pass": true
+}

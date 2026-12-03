@@ -24,15 +24,17 @@ from torch.utils.data import DataLoader, Subset
 from torchvision.datasets import FashionMNIST as _FashionMNIST
 from torchvision.transforms import ToTensor
 
-from parameterfree import COCOB, KT, cKT, ConicFTRL, CoordinateWise
+from parameterfree import COCOB, KT, ConicFTRL, CoordinateWise, PDE, AdaptivePDE
 
 
 OPTIMIZERS = {
     'COCOB': COCOB,
     'KT': KT,
-    'cKT': cKT,
+    'cKT': partial(CoordinateWise, KT),
     'ConicFTRL': ConicFTRL,
     'cConicFTRL': partial(CoordinateWise, ConicFTRL),
+    'cPDE': partial(CoordinateWise, PDE),
+    'AdaptivePDE': AdaptivePDE,
     'Adam': torch.optim.Adam,
 }
 
@@ -58,7 +60,11 @@ class FashionMNISTModel(nn.Module):
 
 
 def make_optimizer(name, params, compile=False, error_if_nonfinite=True,
-                   foreach=None, cosine_decay=False):
+                   foreach=None, cosine_decay=False, schedule_free=False):
+    if schedule_free and cosine_decay:
+        raise ValueError('Schedule-free optimizers do not use --cosine-decay')
+    if schedule_free and name == 'Adam':
+        raise ValueError('--schedule-free applies to the parameter-free optimizers')
     params = list(params)
     if compile and not hasattr(torch, 'compile'):
         raise ValueError('--compile requires PyTorch 2 or newer')
@@ -75,13 +81,18 @@ def make_optimizer(name, params, compile=False, error_if_nonfinite=True,
             options['capturable'] = device.type == 'cuda'
     else:
         options.update(compile=compile, error_if_nonfinite=error_if_nonfinite)
-        if name in ('COCOB', 'KT', 'cKT'):
+        if name in ('COCOB', 'KT', 'cKT', 'cPDE'):
             options['foreach'] = foreach
-        if name in ('KT', 'cKT'):
-            # Required bounds: global L2 for KT, global Linf for cKT.
+        if name in ('KT', 'cKT', 'cPDE'):
+            # Required bounds: global L2 for KT, global Linf for scalar learners.
             # No weight decay or gradient multiplier above 1 is used here.
             options['max_grad_norm'] = 1.0
-    return OPTIMIZERS[name](params, **options)
+    optimizer = OPTIMIZERS[name](params, **options)
+    if schedule_free:
+        from schedulefree import ScheduleFreeWrapperReference
+        optimizer = ScheduleFreeWrapperReference(
+            optimizer, momentum=.9, weight_lr_power=0, r=0, weight_decay_at_y=0)
+    return optimizer
 
 
 def _metrics(totals, count):
@@ -96,6 +107,8 @@ def _metrics(totals, count):
 def train_epoch(model, loader, optimizer, device, *, update=None, scheduler=None,
                 epoch=1, log_interval=100):
     model.train()
+    if hasattr(optimizer, 'train'):
+        optimizer.train()
     totals = torch.zeros(2, dtype=torch.float64, device=device)
     count = 0
     update = optimizer.step if update is None else update
@@ -122,7 +135,9 @@ def train_epoch(model, loader, optimizer, device, *, update=None, scheduler=None
 
 
 @torch.no_grad()
-def evaluate(model, loader, device):
+def evaluate(model, loader, device, optimizer=None):
+    if optimizer is not None and hasattr(optimizer, 'eval'):
+        optimizer.eval()
     model.eval()
     totals = torch.zeros(2, dtype=torch.float64, device=device)
     count = 0
@@ -167,8 +182,9 @@ def main(argv=None):
     parser.add_argument('--compile', action='store_true', help='compile optimizer updates; first epoch includes compilation')
     parser.add_argument('--skip-finite-check', action='store_true', help='omit repository optimizers\' per-step validation')
     parser.add_argument('--cosine-decay', action='store_true', help='decay lr/gradient multiplier over all training steps')
+    parser.add_argument('--schedule-free', action='store_true', help='use the optional official reference wrapper')
     group = parser.add_mutually_exclusive_group()
-    group.add_argument('--foreach', dest='foreach', action='store_true', help='multi-tensor Adam/COCOB/KT/cKT updates')
+    group.add_argument('--foreach', dest='foreach', action='store_true', help='enable available multi-tensor operations')
     group.add_argument('--no-foreach', dest='foreach', action='store_false')
     parser.set_defaults(foreach=None)
     args = parser.parse_args(argv)
@@ -199,7 +215,8 @@ def main(argv=None):
     model = FashionMNISTModel(args.hidden_size).to(device=device, dtype=torch.float32)
     optimizer = make_optimizer(args.optimizer, model.parameters(), compile=args.compile,
                                error_if_nonfinite=not args.skip_finite_check,
-                               foreach=args.foreach, cosine_decay=args.cosine_decay)
+                               foreach=args.foreach, cosine_decay=args.cosine_decay,
+                               schedule_free=args.schedule_free)
     scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(
         optimizer, T_max=args.epochs * len(train_loader)) if args.cosine_decay else None
     # Create this callable after the scheduler installs its optimizer hook.
@@ -215,8 +232,8 @@ def main(argv=None):
         if device.type == 'cuda':
             torch.cuda.synchronize(device)
         train_seconds = time.perf_counter() - start
-        train_loss, train_accuracy = evaluate(model, train_eval_loader, device)
-        test_loss, test_accuracy = evaluate(model, test_loader, device)
+        train_loss, train_accuracy = evaluate(model, train_eval_loader, device, optimizer)
+        test_loss, test_accuracy = evaluate(model, test_loader, device, optimizer)
         print('Epoch {}/{} | train loss {:.4f}, accuracy {:.2%} | test loss {:.4f}, accuracy {:.2%} | training {:.2f}s'.format(
             epoch, args.epochs, train_loss, train_accuracy, test_loss, test_accuracy, train_seconds), flush=True)
 

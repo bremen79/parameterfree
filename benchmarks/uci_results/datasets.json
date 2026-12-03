@@ -1,0 +1,232 @@
+{
+  "datasets": [
+    {
+      "dataset": "adult",
+      "uci_id": 2,
+      "samples": 48842,
+      "raw_features": 14,
+      "encoded_features": 108,
+      "fit_samples": 26048,
+      "validation_samples": 6513,
+      "test_samples": 16281,
+      "test_policy": "original Adult train/test partition, identified by original target punctuation",
+      "target_definition": "income >50K versus <=50K",
+      "protocol": "uci-fit-minmax-onehot-v1",
+      "source": {
+        "uci_id": 2,
+        "name": "Adult",
+        "repository_url": "https://archive.ics.uci.edu/dataset/2/adult",
+        "data_url": "https://archive.ics.uci.edu/static/public/2/data.csv",
+        "dataset_doi": "10.24432/C5XW20",
+        "last_updated": "Tue Sep 24 2024",
+        "client": "ucimlrepo",
+        "client_version": "0.0.7",
+        "target_column": "income",
+        "sha256": "855486fccf2d0b2e5be7581b225fd61478eb03fb7304488ea5b0868ca5215573"
+      },
+      "feature_scale": 3.4256577491760254,
+      "train_class_counts": {
+        "negative": 19775,
+        "positive": 6273
+      },
+      "validation_class_counts": {
+        "negative": 4945,
+        "positive": 1568
+      },
+      "test_class_counts": {
+        "negative": 12435,
+        "positive": 3846
+      }
+    },
+    {
+      "dataset": "skin",
+      "uci_id": 229,
+      "samples": 245057,
+      "raw_features": 3,
+      "encoded_features": 3,
+      "fit_samples": 156836,
+      "validation_samples": 39209,
+      "test_samples": 49012,
+      "test_policy": "fixed stratified 20% holdout of the full UCI dataset",
+      "target_definition": "non-skin (2) versus skin (1)",
+      "protocol": "uci-fit-minmax-onehot-v1",
+      "source": {
+        "uci_id": 229,
+        "name": "Skin Segmentation",
+        "repository_url": "https://archive.ics.uci.edu/dataset/229/skin+segmentation",
+        "data_url": "https://archive.ics.uci.edu/static/public/229/data.csv",
+        "dataset_doi": "10.24432/C5T30C",
+        "last_updated": "Tue Apr 09 2024",
+        "client": "ucimlrepo",
+        "client_version": "0.0.7",
+        "target_column": "y",
+        "sha256": "14aeb5928c4acebe34dc069c6c05503fd0073cb38dff22c5854318e005b8d5fe"
+      },
+      "feature_scale": 2.0,
+      "train_class_counts": {
+        "negative": 32550,
+        "positive": 124286
+      },
+      "validation_class_counts": {
+        "negative": 8137,
+        "positive": 31072
+      },
+      "test_class_counts": {
+        "negative": 10172,
+        "positive": 38840
+      }
+    },
+    {
+      "dataset": "covertype",
+      "uci_id": 31,
+      "samples": 581012,
+      "raw_features": 54,
+      "encoded_features": 54,
+      "fit_samples": 371847,
+      "validation_samples": 92962,
+      "test_samples": 116203,
+      "test_policy": "fixed stratified 20% holdout of the full UCI dataset",
+      "target_definition": "cover type 2 versus all other types",
+      "protocol": "uci-fit-minmax-onehot-v1",
+      "source": {
+        "uci_id": 31,
+        "name": "Covertype",
+        "repository_url": "https://archive.ics.uci.edu/dataset/31/covertype",
+        "data_url": "https://archive.ics.uci.edu/static/public/31/data.csv",
+        "dataset_doi": "10.24432/C50K5N",
+        "last_updated": "Sat Mar 16 2024",
+        "client": "ucimlrepo",
+        "client_version": "0.0.7",
+        "target_column": "Cover_Type",
+        "sha256": "2a7c832f35e843d198b760c3b7f309473fe245ed5b0d86fa5b9dbafbcb15ca2f"
+      },
+      "feature_scale": 2.935230016708374,
+      "train_class_counts": {
+        "negative": 190534,
+        "positive": 181313
+      },
+      "validation_class_counts": {
+        "negative": 47634,
+        "positive": 45328
+      },
+      "test_class_counts": {
+        "negative": 59543,
+        "positive": 56660
+      }
+    },
+    {
+      "dataset": "bank",
+      "uci_id": 222,
+      "samples": 45211,
+      "raw_features": 16,
+      "encoded_features": 51,
+      "fit_samples": 28934,
+      "validation_samples": 7234,
+      "test_samples": 9043,
+      "test_policy": "fixed stratified 20% holdout of the full UCI dataset",
+      "target_definition": "term deposit subscription (yes versus no)",
+      "protocol": "uci-fit-minmax-onehot-v1",
+      "source": {
+        "uci_id": 222,
+        "name": "Bank Marketing",
+        "repository_url": "https://archive.ics.uci.edu/dataset/222/bank+marketing",
+        "data_url": "https://archive.ics.uci.edu/static/public/222/data.csv",
+        "dataset_doi": "10.24432/C5K306",
+        "last_updated": "Fri Aug 18 2023",
+        "client": "ucimlrepo",
+        "client_version": "0.0.7",
+        "target_column": "y",
+        "sha256": "44a50c8b4551593ec6144a5d7e4d752a88c7cc38872a03029412e882980beaca"
+      },
+      "feature_scale": 3.523200273513794,
+      "train_class_counts": {
+        "negative": 25549,
+        "positive": 3385
+      },
+      "validation_class_counts": {
+        "negative": 6388,
+        "positive": 846
+      },
+      "test_class_counts": {
+        "negative": 7985,
+        "positive": 1058
+      }
+    },
+    {
+      "dataset": "credit",
+      "uci_id": 350,
+      "samples": 30000,
+      "raw_features": 23,
+      "encoded_features": 23,
+      "fit_samples": 19200,
+      "validation_samples": 4800,
+      "test_samples": 6000,
+      "test_policy": "fixed stratified 20% holdout of the full UCI dataset",
+      "target_definition": "payment default (1 versus 0)",
+      "protocol": "uci-fit-minmax-onehot-v1",
+      "source": {
+        "uci_id": 350,
+        "name": "Default of Credit Card Clients",
+        "repository_url": "https://archive.ics.uci.edu/dataset/350/default+of+credit+card+clients",
+        "data_url": "https://archive.ics.uci.edu/static/public/350/data.csv",
+        "dataset_doi": "10.24432/C55S3H",
+        "last_updated": "Fri Mar 29 2024",
+        "client": "ucimlrepo",
+        "client_version": "0.0.7",
+        "target_column": "Y",
+        "sha256": "bb502a3d2cafd99c8a6d008161be72e94f3e4a9065853052c585bcb4ff5abce4"
+      },
+      "feature_scale": 3.100586175918579,
+      "train_class_counts": {
+        "negative": 14953,
+        "positive": 4247
+      },
+      "validation_class_counts": {
+        "negative": 3738,
+        "positive": 1062
+      },
+      "test_class_counts": {
+        "negative": 4673,
+        "positive": 1327
+      }
+    },
+    {
+      "dataset": "magic",
+      "uci_id": 159,
+      "samples": 19020,
+      "raw_features": 10,
+      "encoded_features": 10,
+      "fit_samples": 12172,
+      "validation_samples": 3044,
+      "test_samples": 3804,
+      "test_policy": "fixed stratified 20% holdout of the full UCI dataset",
+      "target_definition": "gamma signal (g) versus hadron background (h)",
+      "protocol": "uci-fit-minmax-onehot-v1",
+      "source": {
+        "uci_id": 159,
+        "name": "MAGIC Gamma Telescope",
+        "repository_url": "https://archive.ics.uci.edu/dataset/159/magic+gamma+telescope",
+        "data_url": "https://archive.ics.uci.edu/static/public/159/data.csv",
+        "dataset_doi": "10.24432/C52C8B",
+        "last_updated": "Tue Dec 19 2023",
+        "client": "ucimlrepo",
+        "client_version": "0.0.7",
+        "target_column": "class",
+        "sha256": "1f011d3e725d1b5201eeed4f0f79958299ae485436c28a6d6485284db92b9394"
+      },
+      "feature_scale": 2.4226953983306885,
+      "train_class_counts": {
+        "negative": 4280,
+        "positive": 7892
+      },
+      "validation_class_counts": {
+        "negative": 1070,
+        "positive": 1974
+      },
+      "test_class_counts": {
+        "negative": 1338,
+        "positive": 2466
+      }
+    }
+  ]
+}

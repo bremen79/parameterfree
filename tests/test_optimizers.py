@@ -2,11 +2,20 @@
 # Licensed under the MIT License. See LICENSE in the project root.
 
 import copy
+from functools import partial
 import unittest
 
 import torch
 
-from parameterfree import COCOB, KT, cKT, ConicFTRL
+from parameterfree import COCOB, KT, ConicFTRL, CoordinateWise
+
+
+def cocob_foreach_modes():
+    # Match COCOB's capability check. PyTorch 1.9 lacks _foreach_copy_,
+    # but must still exercise every per-tensor regression below.
+    supported = all(hasattr(torch, name) for name in (
+        '_foreach_abs', '_foreach_maximum', '_foreach_addcmul', '_foreach_copy_'))
+    return (False, True) if supported else (False,)
 
 
 class OptimizerTests(unittest.TestCase):
@@ -49,8 +58,8 @@ class OptimizerTests(unittest.TestCase):
                         torch.testing.assert_close(optimizer.learner_state[key], value, rtol=0, atol=0)
 
     def test_quadratic_optimization(self):
-        for optimizer_type in (COCOB, KT, cKT, ConicFTRL):
-            with self.subTest(optimizer=optimizer_type.__name__):
+        for optimizer_type in (COCOB, KT, partial(CoordinateWise, KT), ConicFTRL):
+            with self.subTest(optimizer=optimizer_type):
                 parameter = torch.nn.Parameter(torch.tensor([1.0]))
                 optimizer = optimizer_type([parameter])
                 for _ in range(5):
@@ -91,8 +100,8 @@ class OptimizerTests(unittest.TestCase):
         self.assertAlmostEqual(optimizer.learner_state['wealth'].item(), 1e-4)
 
     def test_checkpoint_continuation(self):
-        for optimizer_type in (COCOB, KT, cKT, ConicFTRL):
-            with self.subTest(optimizer=optimizer_type.__name__):
+        for optimizer_type in (COCOB, KT, partial(CoordinateWise, KT), ConicFTRL):
+            with self.subTest(optimizer=optimizer_type):
                 parameter = torch.nn.Parameter(torch.tensor([1.0], dtype=torch.float64))
                 optimizer = optimizer_type([parameter])
                 for _ in range(3):
@@ -130,6 +139,116 @@ class OptimizerTests(unittest.TestCase):
             restored.load_state_dict(older_checkpoint)
         self.assertEqual(restored.learner_state['t'].item(), 1)
         self.assertNotIn('x0', restored.param_groups[0])
+
+    def test_cocob_scale_ratios_and_zero_epsilon(self):
+        for foreach in cocob_foreach_modes():
+            for checked in (False, True):
+                for scale, epsilon in ((0., 0.), (1e-30, 0.), (1e-30, 1e-45), (1e30, 1e-8), (1e37, 1e-8), (1e38, 1e-8)):
+                    with self.subTest(foreach=foreach, checked=checked, scale=scale):
+                        p = torch.nn.Parameter(torch.zeros(2))
+                        opt = COCOB([p], eps=epsilon, foreach=foreach, error_if_nonfinite=checked)
+                        p.grad = torch.tensor([scale, 0.])
+                        opt.step()
+                        expected = -.01 if scale else 0.
+                        torch.testing.assert_close(p, torch.tensor([expected, 0.]))
+                        opt.step()
+                        expected = -.0202 if scale else 0.
+                        torch.testing.assert_close(p, torch.tensor([expected, 0.]))
+                        self.assertTrue(all(torch.isfinite(value).all() for value in opt.state[p].values()))
+
+    def test_cocob_rejects_checkpoint_without_configuration(self):
+        p = torch.nn.Parameter(torch.zeros(2))
+        optimizer = COCOB([p])
+        checkpoint = copy.deepcopy(optimizer.state_dict())
+        del checkpoint['cocob']
+        with self.assertRaisesRegex(ValueError, 'older checkpoints are unsupported'):
+            optimizer.load_state_dict(checkpoint)
+        self.assertEqual(dict(optimizer.state), {})
+
+    def test_cocob_scaled_denominator_tracks_independent_double_reference(self):
+        generator = torch.Generator().manual_seed(21)
+        gradients = torch.randn(80, 3, generator=generator).double()
+        scales = torch.tensor([1e-30, .1, 1e20], dtype=torch.float64)
+        gradients *= scales
+        for alpha in (1., 2., 100.):
+            for foreach in cocob_foreach_modes():
+                p = torch.nn.Parameter(torch.zeros(3))
+                optimizer = COCOB([p], alpha=alpha, foreach=foreach)
+                point = torch.zeros(3, dtype=torch.float64)
+                scale = torch.full_like(point, 1e-8)
+                norm_sum = negative_sum = reward = torch.zeros_like(point)
+                for gradient in gradients:
+                    # Reference: the original unnormalized mathematical expression,
+                    # evaluated in double independently of either optimizer path.
+                    g = gradient.float().double()
+                    scale = torch.maximum(scale, g.abs())
+                    negative_sum = negative_sum - g
+                    norm_sum = norm_sum + g.abs()
+                    reward = (reward - g * point).clamp(min=0)
+                    point = (reward + scale) * negative_sum / (torch.maximum(norm_sum + scale, alpha * scale) * scale)
+                    p.grad = g.float()
+                    optimizer.step()
+                    torch.testing.assert_close(p.double(), point, rtol=2e-5, atol=2e-7)
+
+    @unittest.skipUnless(torch.cuda.is_available(), 'CUDA is unavailable')
+    def test_cocob_cuda_scale_extremes(self):
+        for compiled in ((False, True) if hasattr(torch, 'compile') else (False,)):
+            for foreach in cocob_foreach_modes():
+                for epsilon, gradient in ((0., 0.), (0., 1e-30), (1e-8, 1e37), (1e-8, 1e38), (1e-8, 2e38)):
+                    with self.subTest(compiled=compiled, foreach=foreach, gradient=gradient):
+                        if compiled:
+                            torch._dynamo.reset()
+                        p = torch.nn.Parameter(torch.zeros(2, device='cuda'))
+                        optimizer = COCOB([p], eps=epsilon, foreach=foreach, compile=compiled)
+                        p.grad = torch.tensor([gradient, 0.], device='cuda')
+                        optimizer.step()
+                        expected = -.01 if gradient else 0.
+                        torch.testing.assert_close(p.cpu(), torch.tensor([expected, 0.]))
+
+    def test_cocob_first_rejected_step_preserves_state_and_wrapper_buffers(self):
+        for foreach in cocob_foreach_modes():
+            p = torch.nn.Parameter(torch.tensor([1., -2.]))
+            q = torch.nn.Parameter(torch.ones(1))
+            opt = COCOB([p, q], foreach=foreach)
+            buffer = torch.tensor([42.])
+            opt.state[q]['wrapper_buffer'] = buffer
+            before = copy.deepcopy(opt.state_dict())
+            p.grad, q.grad = torch.ones_like(p), torch.full_like(q, float('nan'))
+            with self.assertRaisesRegex(RuntimeError, 'non-finite'):
+                opt.step()
+            self.assertNotIn(p, opt.state)
+            self.assertEqual(set(opt.state[q]), {'wrapper_buffer'})
+            self.assertIs(opt.state[q]['wrapper_buffer'], buffer)
+            torch.testing.assert_close(p, torch.tensor([1., -2.]), rtol=0, atol=0)
+            torch.testing.assert_close(q, torch.ones(1), rtol=0, atol=0)
+            self.assertEqual(opt.state_dict()['param_groups'], before['param_groups'])
+            q.grad = torch.ones_like(q)
+            opt.step()
+            self.assertIs(opt.state[q]['wrapper_buffer'], buffer)
+            self.assertIn('sum_negative_gradients', opt.state[p])
+
+    def test_cocob_rejects_nonfinite_options_and_invalid_groups(self):
+        for name in ('alpha', 'eps', 'weight_decay'):
+            for invalid in (float('nan'), float('inf'), -1.):
+                with self.subTest(option=name, invalid=invalid), self.assertRaises(ValueError):
+                    COCOB([torch.nn.Parameter(torch.ones(1))], **{name: invalid})
+        for name in ('lr', 'weight_decay'):
+            for invalid in (float('nan'), float('inf'), -1.):
+                p = torch.nn.Parameter(torch.ones(1))
+                with self.assertRaises(ValueError):
+                    COCOB([dict(params=[p], **{name: invalid})])
+                opt = COCOB([p])
+                p.grad = torch.ones_like(p)
+                opt.param_groups[0][name] = invalid
+                with self.assertRaises(ValueError):
+                    opt.step()
+                self.assertEqual(dict(opt.state), {})
+        opt = COCOB([torch.nn.Parameter(torch.ones(1))])
+        for name in ('alpha', 'eps'):
+            checkpoint = copy.deepcopy(opt.state_dict())
+            checkpoint['cocob'][name] = float('inf')
+            with self.assertRaisesRegex(ValueError, 'checkpoint configuration'):
+                opt.load_state_dict(checkpoint)
 
     def test_kt_rejects_sparse_gradients(self):
         parameter = torch.nn.Parameter(torch.ones(3))

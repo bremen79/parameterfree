@@ -1,0 +1,21 @@
+{
+  "policy": "fixed stratified 20% holdout of the full UCI dataset",
+  "source": {
+    "uci_id": 31,
+    "name": "Covertype",
+    "repository_url": "https://archive.ics.uci.edu/dataset/31/covertype",
+    "data_url": "https://archive.ics.uci.edu/static/public/31/data.csv",
+    "dataset_doi": "10.24432/C50K5N",
+    "last_updated": "Sat Mar 16 2024",
+    "client": "ucimlrepo",
+    "client_version": "0.0.7",
+    "target_column": "Cover_Type",
+    "sha256": "2a7c832f35e843d198b760c3b7f309473fe245ed5b0d86fa5b9dbafbcb15ca2f"
+  },
+  "examples": 116203,
+  "selection": "mean final validation logistic loss",
+  "feature_scale_from_fit_only": 2.935230016708374,
+  "peak_lr": 0.0316227766017,
+  "model_policy": "fit subset only; no refit after selection",
+  "one_pass": true
+}

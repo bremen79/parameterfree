@@ -28,16 +28,19 @@ from torch.nn import functional as F
 from torchvision.datasets import FashionMNIST
 
 import parameterfree
-from parameterfree import COCOB, KT, cKT, ConicFTRL, CoordinateWise, BatchedOptimizer
+from parameterfree import COCOB, KT, ConicFTRL, CoordinateWise, BatchedOptimizer, PDE, AdaptivePDE
+from .test_on_fashionmnist import make_optimizer
 
 
 OPTIMIZERS = {
     'Adam': torch.optim.Adam,
     'COCOB': COCOB,
     'KT': KT,
-    'cKT': cKT,
+    'cKT': partial(CoordinateWise, KT),
     'ConicFTRL': ConicFTRL,
     'cConicFTRL': partial(CoordinateWise, ConicFTRL),
+    'cPDE': partial(CoordinateWise, PDE),
+    'AdaptivePDE': AdaptivePDE,
 }
 METRIC_FIELDS = [
     'optimizer', 'seed', 'epoch', 'online_loss', 'online_accuracy',
@@ -121,7 +124,9 @@ def write_csv(path, rows, fields):
 def run_experiment(data, epochs=30, batch_size=100, seeds=(0,), hidden_size=1000,
                    eval_batch_size=1000, cosine_decay=False,
                    output_dir='fashionmnist_results', optimizer_names=None,
-                   compile=False, error_if_nonfinite=True, foreach=None):
+                   compile=False, error_if_nonfinite=True, foreach=None, schedule_free=False):
+    if schedule_free and cosine_decay:
+        raise ValueError('Schedule-free comparison does not use cosine decay')
     if min(epochs, batch_size, hidden_size, eval_batch_size) < 1 or not seeds:
         raise ValueError('Use positive epochs and batch sizes and at least one seed')
     names = list(OPTIMIZERS) if optimizer_names is None else list(optimizer_names)
@@ -143,7 +148,9 @@ def run_experiment(data, epochs=30, batch_size=100, seeds=(0,), hidden_size=1000
         train_examples=len(data['train'][1]), test_examples=len(data['test'][1]),
         dtype='float32', input_scaling='uint8 / 255; no normalization or augmentation',
         compile=compile, error_if_nonfinite=error_if_nonfinite, foreach=foreach,
-        clipping={'KT': 'global L2 norm <= 1', 'cKT': 'global Linf norm <= 1'},
+        schedule_free=schedule_free,
+        clipping={'KT': 'global L2 norm <= 1', 'cKT': 'global Linf norm <= 1',
+                  'cPDE': 'global Linf norm <= 1', 'AdaptivePDE': None},
         optimizer_settings={
             'Adam': dict(lr=1e-3, betas=[0.9, 0.999], eps=1e-8, weight_decay=0),
             'COCOB': dict(alpha=100, eps=1e-8, weight_decay=0),
@@ -151,6 +158,8 @@ def run_experiment(data, epochs=30, batch_size=100, seeds=(0,), hidden_size=1000
             'cKT': dict(w=1e-4, weight_decay=0, max_grad_norm=1.),
             'ConicFTRL': dict(epsilon=1, gamma=1, weight_decay=0),
             'cConicFTRL': dict(epsilon=1, gamma=1, weight_decay=0, budget='per coordinate'),
+            'cPDE': dict(C=1, weight_decay=0, max_grad_norm=1., budget='per coordinate'),
+            'AdaptivePDE': dict(epsilon=1, alpha=1, weight_decay=0),
         },
     )
 
@@ -170,15 +179,10 @@ def run_experiment(data, epochs=30, batch_size=100, seeds=(0,), hidden_size=1000
             seed_everything(seed)
             model = FashionMNISTModel(hidden_size).to(device)
             model.load_state_dict(initial)
-            factory = OPTIMIZERS[name]
-            optimizer_type = getattr(factory, 'func', factory)
-            options = dict(compile=compile, error_if_nonfinite=error_if_nonfinite) if (
-                isinstance(optimizer_type, type) and issubclass(optimizer_type, (BatchedOptimizer, COCOB))) else {}
-            if name in ('COCOB', 'KT', 'cKT'):
-                options['foreach'] = foreach
-            if name in ('KT', 'cKT'):
-                options['max_grad_norm'] = 1.0
-            optimizer = factory(model.parameters(), **options)
+            optimizer = make_optimizer(name, model.parameters(), compile=compile,
+                                       error_if_nonfinite=error_if_nonfinite, foreach=foreach,
+                                       cosine_decay=cosine_decay,
+                                       schedule_free=schedule_free and name != 'Adam')
             scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(
                 optimizer, T_max=epochs * steps_per_epoch) if cosine_decay else None
             # Adam has no constructor compile option. Keep its native optimizer
@@ -194,6 +198,8 @@ def run_experiment(data, epochs=30, batch_size=100, seeds=(0,), hidden_size=1000
             try:
                 for epoch in range(1, epochs + 1):
                     model.train()
+                    if hasattr(optimizer, 'train'):
+                        optimizer.train()
                     # Recreate the CPU generator so every optimizer sees the same
                     # minibatch order for a given seed and epoch.
                     generator = torch.Generator().manual_seed(seed + epoch)
@@ -221,6 +227,8 @@ def run_experiment(data, epochs=30, batch_size=100, seeds=(0,), hidden_size=1000
                     synchronize(device)
                     train_seconds = time.perf_counter() - train_start
                     eval_start = time.perf_counter()
+                    if hasattr(optimizer, 'eval'):
+                        optimizer.eval()
                     train_loss, train_accuracy = evaluate(model, train_x, train_y, eval_batch_size)
                     test_loss, test_accuracy = evaluate(model, test_x, test_y, eval_batch_size)
                     synchronize(device)
@@ -262,7 +270,8 @@ def plot_results(rows, metadata, output_dir='fashionmnist_results'):
     if not rows:
         raise ValueError('No completed epochs to plot; check the reported failures')
     colors = {'Adam': 'tab:blue', 'COCOB': 'tab:orange', 'KT': 'tab:purple',
-              'cKT': 'tab:green', 'ConicFTRL': 'tab:red', 'cConicFTRL': 'tab:brown'}
+              'cKT': 'tab:green', 'ConicFTRL': 'tab:red', 'cConicFTRL': 'tab:brown',
+              'cPDE': 'tab:pink', 'AdaptivePDE': 'tab:olive'}
     panels = [('train_loss', 'Training Loss', 'Training Loss'),
               ('test_loss', 'Testing Loss', 'Test Loss'),
               ('test_accuracy', 'Testing Accuracy', 'Test Accuracy')]
@@ -334,6 +343,7 @@ def main():
     parser.add_argument('--test-limit', type=int)
     parser.add_argument('--cosine-decay', action='store_true')
     parser.add_argument('--compile', action='store_true')
+    parser.add_argument('--schedule-free', action='store_true')
     foreach_group = parser.add_mutually_exclusive_group()
     foreach_group.add_argument('--foreach', dest='foreach', action='store_true')
     foreach_group.add_argument('--no-foreach', dest='foreach', action='store_false')
@@ -345,7 +355,8 @@ def main():
     rows, metadata = run_experiment(
         data, epochs=args.epochs, batch_size=args.batch_size, hidden_size=args.hidden_size,
         seeds=args.seeds, cosine_decay=args.cosine_decay, output_dir=args.output_dir,
-        compile=args.compile, error_if_nonfinite=not args.skip_finite_check, foreach=args.foreach)
+        compile=args.compile, error_if_nonfinite=not args.skip_finite_check, foreach=args.foreach,
+        schedule_free=args.schedule_free)
     plot_results(rows, metadata, args.output_dir)
     summarize_and_archive(rows, metadata, args.output_dir)
     plt.show()

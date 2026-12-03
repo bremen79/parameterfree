@@ -4,6 +4,8 @@
 """COCOB compilation, validation, and checkpoint behavior."""
 
 import copy
+import subprocess
+import sys
 import unittest
 from unittest.mock import patch
 
@@ -125,6 +127,28 @@ class COCOBTests(unittest.TestCase):
         for key, values in before_state['state'].items():
             for name, value in values.items():
                 torch.testing.assert_close(opt.state_dict()['state'][key][name], value, rtol=0, atol=0)
+
+    def test_large_gradient_with_denormal_flushing(self):
+        # Isolate the floating-point mode: changing it in the test process
+        # would affect unrelated numerical tests. A bare reciprocal of 1e38
+        # flushes to zero, although COCOB's correct prediction is about -.01.
+        script = """
+import torch
+from parameterfree import COCOB
+if not torch.set_flush_denormal(True):
+    raise SystemExit(77)
+for foreach in (False, True):
+    for gradient in (1e38, 2e38):
+        p = torch.nn.Parameter(torch.zeros(2))
+        optimizer = COCOB([p], foreach=foreach)
+        p.grad = torch.tensor([gradient, 0.])
+        optimizer.step()
+        torch.testing.assert_close(p, torch.tensor([-.01, 0.]))
+"""
+        result = subprocess.run([sys.executable, '-c', script], capture_output=True, text=True)
+        if result.returncode == 77:
+            self.skipTest('Denormal flushing is unavailable on this platform')
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
     def test_no_gradients_and_closure(self):
         params = self.make_parameters()

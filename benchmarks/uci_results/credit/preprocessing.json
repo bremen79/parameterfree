@@ -1,0 +1,171 @@
+{
+  "protocol": "uci-fit-minmax-onehot-v1",
+  "numeric": [
+    {
+      "name": "X1",
+      "median": 140000.0,
+      "minimum": 10000.0,
+      "span": 790000.0
+    },
+    {
+      "name": "X2",
+      "median": 2.0,
+      "minimum": 1.0,
+      "span": 1.0
+    },
+    {
+      "name": "X3",
+      "median": 2.0,
+      "minimum": 0.0,
+      "span": 6.0
+    },
+    {
+      "name": "X4",
+      "median": 2.0,
+      "minimum": 0.0,
+      "span": 3.0
+    },
+    {
+      "name": "X5",
+      "median": 34.0,
+      "minimum": 21.0,
+      "span": 58.0
+    },
+    {
+      "name": "X6",
+      "median": 0.0,
+      "minimum": -2.0,
+      "span": 10.0
+    },
+    {
+      "name": "X7",
+      "median": 0.0,
+      "minimum": -2.0,
+      "span": 9.0
+    },
+    {
+      "name": "X8",
+      "median": 0.0,
+      "minimum": -2.0,
+      "span": 10.0
+    },
+    {
+      "name": "X9",
+      "median": 0.0,
+      "minimum": -2.0,
+      "span": 9.0
+    },
+    {
+      "name": "X10",
+      "median": 0.0,
+      "minimum": -2.0,
+      "span": 9.0
+    },
+    {
+      "name": "X11",
+      "median": 0.0,
+      "minimum": -2.0,
+      "span": 9.0
+    },
+    {
+      "name": "X12",
+      "median": 22024.0,
+      "minimum": -165580.0,
+      "span": 912394.0
+    },
+    {
+      "name": "X13",
+      "median": 20844.0,
+      "minimum": -33350.0,
+      "span": 777320.0
+    },
+    {
+      "name": "X14",
+      "median": 19829.5,
+      "minimum": -157264.0,
+      "span": 1012350.0
+    },
+    {
+      "name": "X15",
+      "median": 18759.0,
+      "minimum": -170000.0,
+      "span": 876864.0
+    },
+    {
+      "name": "X16",
+      "median": 18021.5,
+      "minimum": -81334.0,
+      "span": 904874.0
+    },
+    {
+      "name": "X17",
+      "median": 17002.0,
+      "minimum": -209051.0,
+      "span": 908995.0
+    },
+    {
+      "name": "X18",
+      "median": 2100.0,
+      "minimum": 0.0,
+      "span": 505000.0
+    },
+    {
+      "name": "X19",
+      "median": 2007.0,
+      "minimum": 0.0,
+      "span": 1227082.0
+    },
+    {
+      "name": "X20",
+      "median": 1775.5,
+      "minimum": 0.0,
+      "span": 508229.0
+    },
+    {
+      "name": "X21",
+      "median": 1500.0,
+      "minimum": 0.0,
+      "span": 528897.0
+    },
+    {
+      "name": "X22",
+      "median": 1500.0,
+      "minimum": 0.0,
+      "span": 426529.0
+    },
+    {
+      "name": "X23",
+      "median": 1500.0,
+      "minimum": 0.0,
+      "span": 527143.0
+    }
+  ],
+  "categorical": [],
+  "feature_names": [
+    "X1",
+    "X2",
+    "X3",
+    "X4",
+    "X5",
+    "X6",
+    "X7",
+    "X8",
+    "X9",
+    "X10",
+    "X11",
+    "X12",
+    "X13",
+    "X14",
+    "X15",
+    "X16",
+    "X17",
+    "X18",
+    "X19",
+    "X20",
+    "X21",
+    "X22",
+    "X23"
+  ],
+  "unknown_categories": "all-zero block",
+  "missing_category": "<missing>"
+}

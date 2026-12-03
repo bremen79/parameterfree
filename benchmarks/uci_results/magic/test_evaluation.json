@@ -1,0 +1,21 @@
+{
+  "policy": "fixed stratified 20% holdout of the full UCI dataset",
+  "source": {
+    "uci_id": 159,
+    "name": "MAGIC Gamma Telescope",
+    "repository_url": "https://archive.ics.uci.edu/dataset/159/magic+gamma+telescope",
+    "data_url": "https://archive.ics.uci.edu/static/public/159/data.csv",
+    "dataset_doi": "10.24432/C52C8B",
+    "last_updated": "Tue Dec 19 2023",
+    "client": "ucimlrepo",
+    "client_version": "0.0.7",
+    "target_column": "class",
+    "sha256": "1f011d3e725d1b5201eeed4f0f79958299ae485436c28a6d6485284db92b9394"
+  },
+  "examples": 3804,
+  "selection": "mean final validation logistic loss",
+  "feature_scale_from_fit_only": 2.4226953983306885,
+  "peak_lr": 0.316227766017,
+  "model_policy": "fit subset only; no refit after selection",
+  "one_pass": true
+}

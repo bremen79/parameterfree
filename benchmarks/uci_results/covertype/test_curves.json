@@ -1,0 +1,29 @@
+{
+  "policy": "fixed stratified 20% holdout of the full UCI dataset",
+  "source": {
+    "uci_id": 31,
+    "name": "Covertype",
+    "repository_url": "https://archive.ics.uci.edu/dataset/31/covertype",
+    "data_url": "https://archive.ics.uci.edu/static/public/31/data.csv",
+    "dataset_doi": "10.24432/C50K5N",
+    "last_updated": "Sat Mar 16 2024",
+    "client": "ucimlrepo",
+    "client_version": "0.0.7",
+    "target_column": "Cover_Type",
+    "sha256": "2a7c832f35e843d198b760c3b7f309473fe245ed5b0d86fa5b9dbafbcb15ca2f"
+  },
+  "examples": 116203,
+  "hyperparameters_frozen": true,
+  "evaluation": "saved coefficient checkpoints; no optimizer replay",
+  "hyperparameter_selection": "validation loss only; no test-based tuning or checkpoint selection",
+  "adam_peak_lr": 0.0316227766017,
+  "source_sha256": {
+    "run.json": "50821b7a87ca83c035156af7e668d6e82c4089495e62fd0b84dc7b5eb5cafe68",
+    "metrics.csv": "5b4cb769f1a60c42275a9509842b645f878bb46603d8f740d6d597b433032fc4",
+    "solutions.npz": "84fc0fd498f73dec20ebe1f325b3d7ecd3963a01e55b3ccb5e31e02f0023e310",
+    "checkpoints.npz": "39e77565435ab115a0c1e439e5fb4c75276374f40d94ff7d4a8cd847ffe741dd",
+    "test_metrics.csv": "c96983cbe59999e93946e824f67b88881b6aeea5a8885d7c1d31c5afb7ac0917"
+  },
+  "test_curve_metrics_sha256": "d775c4a524ed8929345a7312831f91ac41ca0efa01e52ce29855e225b66c9cbc",
+  "replay_matches_original_curves_and_coefficients": true
+}

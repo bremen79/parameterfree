@@ -1,0 +1,38 @@
+{
+  "dataset": "bank",
+  "uci_id": 222,
+  "samples": 45211,
+  "raw_features": 16,
+  "encoded_features": 51,
+  "fit_samples": 28934,
+  "validation_samples": 7234,
+  "test_samples": 9043,
+  "test_policy": "fixed stratified 20% holdout of the full UCI dataset",
+  "target_definition": "term deposit subscription (yes versus no)",
+  "protocol": "uci-fit-minmax-onehot-v1",
+  "source": {
+    "uci_id": 222,
+    "name": "Bank Marketing",
+    "repository_url": "https://archive.ics.uci.edu/dataset/222/bank+marketing",
+    "data_url": "https://archive.ics.uci.edu/static/public/222/data.csv",
+    "dataset_doi": "10.24432/C5K306",
+    "last_updated": "Fri Aug 18 2023",
+    "client": "ucimlrepo",
+    "client_version": "0.0.7",
+    "target_column": "y",
+    "sha256": "44a50c8b4551593ec6144a5d7e4d752a88c7cc38872a03029412e882980beaca"
+  },
+  "feature_scale": 3.523200273513794,
+  "train_class_counts": {
+    "negative": 25549,
+    "positive": 3385
+  },
+  "validation_class_counts": {
+    "negative": 6388,
+    "positive": 846
+  },
+  "test_class_counts": {
+    "negative": 7985,
+    "positive": 1058
+  }
+}

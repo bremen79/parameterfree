@@ -1,0 +1,29 @@
+{
+  "policy": "fixed stratified 20% holdout of the full UCI dataset",
+  "source": {
+    "uci_id": 222,
+    "name": "Bank Marketing",
+    "repository_url": "https://archive.ics.uci.edu/dataset/222/bank+marketing",
+    "data_url": "https://archive.ics.uci.edu/static/public/222/data.csv",
+    "dataset_doi": "10.24432/C5K306",
+    "last_updated": "Fri Aug 18 2023",
+    "client": "ucimlrepo",
+    "client_version": "0.0.7",
+    "target_column": "y",
+    "sha256": "44a50c8b4551593ec6144a5d7e4d752a88c7cc38872a03029412e882980beaca"
+  },
+  "examples": 9043,
+  "hyperparameters_frozen": true,
+  "evaluation": "saved coefficient checkpoints; no optimizer replay",
+  "hyperparameter_selection": "validation loss only; no test-based tuning or checkpoint selection",
+  "adam_peak_lr": 0.1,
+  "source_sha256": {
+    "run.json": "d00a2b35149ed93218f8b2fd5d73c8a1dfd47e34a506206ada1bda593a992d1b",
+    "metrics.csv": "f29577f6cda567c4f2dda298b8570e321ef89d99fef37a7279ae1a034eca1470",
+    "solutions.npz": "13af957e2dcf47cacefc1cce764911f1de8b93888c0d05a4b7d18ca70b9cd6c8",
+    "checkpoints.npz": "f0b76377acc0447e44068e6daeaf7d20dcdcecc25e8f285cb8d2e16ac4b94f8f",
+    "test_metrics.csv": "4e2c912971aa6dda81ac1aa15a60c3d8c330c253a661c54f4acd410e84d77deb"
+  },
+  "test_curve_metrics_sha256": "fc2747074092729d174cd8878a9581615e3d35f1ef20936359d7f27fdf2aa9b5",
+  "replay_matches_original_curves_and_coefficients": true
+}

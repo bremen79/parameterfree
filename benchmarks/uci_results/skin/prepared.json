@@ -1,0 +1,38 @@
+{
+  "dataset": "skin",
+  "uci_id": 229,
+  "samples": 245057,
+  "raw_features": 3,
+  "encoded_features": 3,
+  "fit_samples": 156836,
+  "validation_samples": 39209,
+  "test_samples": 49012,
+  "test_policy": "fixed stratified 20% holdout of the full UCI dataset",
+  "target_definition": "non-skin (2) versus skin (1)",
+  "protocol": "uci-fit-minmax-onehot-v1",
+  "source": {
+    "uci_id": 229,
+    "name": "Skin Segmentation",
+    "repository_url": "https://archive.ics.uci.edu/dataset/229/skin+segmentation",
+    "data_url": "https://archive.ics.uci.edu/static/public/229/data.csv",
+    "dataset_doi": "10.24432/C5T30C",
+    "last_updated": "Tue Apr 09 2024",
+    "client": "ucimlrepo",
+    "client_version": "0.0.7",
+    "target_column": "y",
+    "sha256": "14aeb5928c4acebe34dc069c6c05503fd0073cb38dff22c5854318e005b8d5fe"
+  },
+  "feature_scale": 2.0,
+  "train_class_counts": {
+    "negative": 32550,
+    "positive": 124286
+  },
+  "validation_class_counts": {
+    "negative": 8137,
+    "positive": 31072
+  },
+  "test_class_counts": {
+    "negative": 10172,
+    "positive": 38840
+  }
+}

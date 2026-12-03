@@ -60,7 +60,7 @@ class FashionMNISTExampleTests(unittest.TestCase):
             evaluate(model, loader, torch.device('cpu'))
         self.assertEqual(model.modes, ([True] * 3 + [False] * 3) * 2)
 
-    def test_all_six_optimizers_and_required_bounds(self):
+    def test_all_optimizers_and_required_bounds(self):
         for name in OPTIMIZERS:
             with self.subTest(optimizer=name):
                 parameter = torch.nn.Parameter(torch.tensor([2., -1.]))
@@ -68,14 +68,14 @@ class FashionMNISTExampleTests(unittest.TestCase):
                 parameter.grad = torch.full_like(parameter, 2.)
                 opt.step()
                 self.assertTrue(torch.isfinite(parameter).all())
-                if name in ('KT', 'cKT'):
+                if name in ('KT', 'cKT', 'cPDE'):
                     self.assertEqual(opt.max_grad_norm, 1.)
-                    theta = opt.learner_state['theta']
+                    theta = opt.learner_state['s'] if name in ('cPDE') else opt.learner_state['theta']
                     if name == 'KT':
                         self.assertLessEqual(theta.norm().item(), 1.)
                     else:
                         self.assertLessEqual(theta.abs().max().item(), 1.)
-                if name == 'cConicFTRL':
+                if name in ('cConicFTRL', 'cPDE'):
                     self.assertTrue(opt.coordinatewise)
 
     @unittest.skipUnless(hasattr(torch, 'compile'), 'torch.compile is unavailable')

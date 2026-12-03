@@ -34,7 +34,7 @@ long_description = re.sub(r'(!?\[[^\]]*\]\()([^\s)]+)(\))',
 # This call to setup() does all the work
 setup(
     name="parameterfree",
-    version="0.0.2",
+    version="0.0.3",
     description="Parameter-Free Optimizers for PyTorch",
     long_description=long_description,
     long_description_content_type="text/markdown",
@@ -49,5 +49,6 @@ setup(
     python_requires='>=3.6',
     packages=["parameterfree"],
     install_requires=["torch>=1.9"],
+    extras_require={"schedulefree": ["schedulefree==1.4.1"]},
     include_package_data=True,
 )

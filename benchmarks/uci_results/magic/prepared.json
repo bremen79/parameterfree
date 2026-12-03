@@ -1,0 +1,38 @@
+{
+  "dataset": "magic",
+  "uci_id": 159,
+  "samples": 19020,
+  "raw_features": 10,
+  "encoded_features": 10,
+  "fit_samples": 12172,
+  "validation_samples": 3044,
+  "test_samples": 3804,
+  "test_policy": "fixed stratified 20% holdout of the full UCI dataset",
+  "target_definition": "gamma signal (g) versus hadron background (h)",
+  "protocol": "uci-fit-minmax-onehot-v1",
+  "source": {
+    "uci_id": 159,
+    "name": "MAGIC Gamma Telescope",
+    "repository_url": "https://archive.ics.uci.edu/dataset/159/magic+gamma+telescope",
+    "data_url": "https://archive.ics.uci.edu/static/public/159/data.csv",
+    "dataset_doi": "10.24432/C52C8B",
+    "last_updated": "Tue Dec 19 2023",
+    "client": "ucimlrepo",
+    "client_version": "0.0.7",
+    "target_column": "class",
+    "sha256": "1f011d3e725d1b5201eeed4f0f79958299ae485436c28a6d6485284db92b9394"
+  },
+  "feature_scale": 2.4226953983306885,
+  "train_class_counts": {
+    "negative": 4280,
+    "positive": 7892
+  },
+  "validation_class_counts": {
+    "negative": 1070,
+    "positive": 1974
+  },
+  "test_class_counts": {
+    "negative": 1338,
+    "positive": 2466
+  }
+}

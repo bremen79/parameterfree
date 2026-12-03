@@ -1,0 +1,8 @@
+# Copyright (c) 2026 Francesco Orabona
+# Licensed under the MIT License. See LICENSE in the project root.
+
+# Downloaded datasets can be reproduced from the recorded sources and hashes.
+/data/
+
+# In-progress atomic writes are never experiment results.
+*.tmp

@@ -1,0 +1,29 @@
+{
+  "policy": "fixed stratified 20% holdout of the full UCI dataset",
+  "source": {
+    "uci_id": 350,
+    "name": "Default of Credit Card Clients",
+    "repository_url": "https://archive.ics.uci.edu/dataset/350/default+of+credit+card+clients",
+    "data_url": "https://archive.ics.uci.edu/static/public/350/data.csv",
+    "dataset_doi": "10.24432/C55S3H",
+    "last_updated": "Fri Mar 29 2024",
+    "client": "ucimlrepo",
+    "client_version": "0.0.7",
+    "target_column": "Y",
+    "sha256": "bb502a3d2cafd99c8a6d008161be72e94f3e4a9065853052c585bcb4ff5abce4"
+  },
+  "examples": 6000,
+  "hyperparameters_frozen": true,
+  "evaluation": "saved coefficient checkpoints; no optimizer replay",
+  "hyperparameter_selection": "validation loss only; no test-based tuning or checkpoint selection",
+  "adam_peak_lr": 0.1,
+  "source_sha256": {
+    "run.json": "069f5057af8c68ce230890549eba520b138726830ad919a885917c88d0e04d67",
+    "metrics.csv": "989d255f7e355815d4bf0c58969bba2b832658c3b0fbfbecdb95937cd1f8cdab",
+    "solutions.npz": "ee180bf211e0eedf1838c110f33a56f884819960c8d46e5ddc999aaa62dd8f2d",
+    "checkpoints.npz": "0c376fd87769cb4f2c7dea39a61213d3a99fd86c52f67cc9f0d6769abce50238",
+    "test_metrics.csv": "cf71b499bdfd5e41a6a4dea852fa68e8ce8544cdcb166b9feba9fb44303cc44f"
+  },
+  "test_curve_metrics_sha256": "00023a3fa9e19f438aa8173134a97290edb9b34fd90beb5f7fd7f11adb026835",
+  "replay_matches_original_curves_and_coefficients": true
+}

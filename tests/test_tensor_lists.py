@@ -4,17 +4,48 @@
 """Direct tensor updates must preserve packed KT semantics and clipping."""
 
 import copy
+from functools import partial
 import unittest
 from unittest.mock import patch
 
 import torch
 
-from parameterfree import COCOB, KT, cKT, CoordinateWise
+from parameterfree import COCOB, KT, CoordinateWise, ConicFTRL, PDE, AdaptivePDE
 
 
 class TensorListTests(unittest.TestCase):
+    def test_clipping_accepts_empty_tensors_and_empty_only_feedback(self):
+        for algorithm in (KT, ConicFTRL, PDE):
+            for foreach in (False, True):
+                with self.subTest(algorithm=algorithm, foreach=foreach):
+                    empty = torch.nn.Parameter(torch.empty(0))
+                    p = torch.nn.Parameter(torch.tensor([1., -2.]))
+                    q = torch.nn.Parameter(p.detach().clone())
+                    actual = CoordinateWise(algorithm, [empty, p], max_grad_norm=1., foreach=foreach)
+                    reference = CoordinateWise(algorithm, [q], max_grad_norm=1., foreach=foreach)
+                    for gradient in ([3., -.2], [0., 0.], None, [-.1, .4]):
+                        empty.grad = torch.empty_like(empty)
+                        p.grad = None if gradient is None else torch.tensor(gradient)
+                        q.grad = None if p.grad is None else p.grad.clone()
+                        actual.step()
+                        reference.step()
+                        torch.testing.assert_close(p, q, rtol=0, atol=0)
+                        for key, value in reference.learner_state.items():
+                            torch.testing.assert_close(actual.learner_state[key], value, rtol=0, atol=0)
+
+    def test_sparse_gradients_rejected_before_packed_clipping(self):
+        for factory in (AdaptivePDE, partial(CoordinateWise, ConicFTRL), partial(CoordinateWise, PDE)):
+            p = torch.nn.Parameter(torch.ones(3))
+            optimizer = factory([p], max_grad_norm=1.)
+            before = copy.deepcopy(optimizer.learner_state)
+            p.grad = torch.sparse_coo_tensor([[0]], [.1], (3,))
+            with self.assertRaisesRegex(RuntimeError, 'sparse gradients'):
+                optimizer.step()
+            for key, value in before.items():
+                torch.testing.assert_close(optimizer.learner_state[key], value, rtol=0, atol=0)
+
     def test_matches_packed_updates_and_external_clipping(self):
-        for factory in (KT, cKT, lambda params, **kw: CoordinateWise(KT, params, **kw)):
+        for factory in (KT, lambda params, **kw: CoordinateWise(KT, params, **kw)):
             for checked in (True, False):
                 for dtype in (torch.float32, torch.float64):
                     for grouped in (True, False):
@@ -67,7 +98,7 @@ class TensorListTests(unittest.TestCase):
     @unittest.skipUnless(hasattr(torch, 'compile'), 'torch.compile is unavailable')
     def test_compiled_clipping_and_missing_gradients(self):
         compiler = torch.compile
-        for factory in (KT, cKT):
+        for factory in (KT, partial(CoordinateWise, KT)):
             for checked in (True, False):
                 with self.subTest(factory=factory, checked=checked):
                     torch._dynamo.reset()
@@ -87,7 +118,7 @@ class TensorListTests(unittest.TestCase):
                             torch.testing.assert_close(value, ref)
 
     def test_validation_is_transactional(self):
-        for factory in (KT, cKT):
+        for factory in (KT, partial(CoordinateWise, KT)):
             p, q = torch.nn.Parameter(torch.ones(2)), torch.nn.Parameter(torch.ones(1))
             opt = factory([p, q], max_grad_norm=1.)
             p.grad, q.grad = torch.ones_like(p), torch.ones_like(q)
@@ -104,7 +135,7 @@ class TensorListTests(unittest.TestCase):
 
     @unittest.skipUnless(torch.cuda.is_available() and hasattr(torch, 'compile'), 'CUDA compilation is unavailable')
     def test_compiled_cuda_matches_cpu_with_clipping_and_missing_gradients(self):
-        for factory in (COCOB, KT, cKT):
+        for factory in (COCOB, KT, partial(CoordinateWise, KT)):
             torch._dynamo.reset()
             cpu = [torch.nn.Parameter(torch.tensor([1., -2.])), torch.nn.Parameter(torch.tensor(.5))]
             gpu = [torch.nn.Parameter(p.detach().cuda()) for p in cpu]
@@ -122,7 +153,7 @@ class TensorListTests(unittest.TestCase):
 
     def test_coordinate_clocks_pause_independently_and_restore_nonuniform_values(self):
         p = torch.nn.Parameter(torch.ones(3))
-        opt = cKT([p], error_if_nonfinite=False)
+        opt = CoordinateWise(KT, [p], error_if_nonfinite=False)
         self.assertEqual(opt.state['blocks'][0]['t'].numel(), 3)
         p.grad = torch.tensor([.1, 0., -.2])
         opt.step()
@@ -135,7 +166,7 @@ class TensorListTests(unittest.TestCase):
         torch.testing.assert_close(opt.learner_state['t'], torch.tensor([3, 4, 8], dtype=torch.int64))
 
     def test_unchecked_steps_keep_state_storage(self):
-        for factory in (COCOB, KT, cKT):
+        for factory in (COCOB, KT, partial(CoordinateWise, KT)):
             p = torch.nn.Parameter(torch.ones(3))
             opt = factory([p], error_if_nonfinite=False)
             p.grad = torch.full_like(p, .1)

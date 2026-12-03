@@ -1,0 +1,29 @@
+{
+  "policy": "fixed stratified 20% holdout of the full UCI dataset",
+  "source": {
+    "uci_id": 159,
+    "name": "MAGIC Gamma Telescope",
+    "repository_url": "https://archive.ics.uci.edu/dataset/159/magic+gamma+telescope",
+    "data_url": "https://archive.ics.uci.edu/static/public/159/data.csv",
+    "dataset_doi": "10.24432/C52C8B",
+    "last_updated": "Tue Dec 19 2023",
+    "client": "ucimlrepo",
+    "client_version": "0.0.7",
+    "target_column": "class",
+    "sha256": "1f011d3e725d1b5201eeed4f0f79958299ae485436c28a6d6485284db92b9394"
+  },
+  "examples": 3804,
+  "hyperparameters_frozen": true,
+  "evaluation": "saved coefficient checkpoints; no optimizer replay",
+  "hyperparameter_selection": "validation loss only; no test-based tuning or checkpoint selection",
+  "adam_peak_lr": 0.316227766017,
+  "source_sha256": {
+    "run.json": "d830d20dd0b3e9c0c8b56468acaba8005e5d9e40e2faebe96a72f2a49db2d832",
+    "metrics.csv": "5ee9114e0c5f49837c2239e8b6dac8c6c62e78a3f2d499e470722360ac6a7bb8",
+    "solutions.npz": "4a294b474040d088cf193536a63b60da55e97e11dae6f9e597dea5b3ab809e52",
+    "checkpoints.npz": "c1fef7788cb195a58905b0a05c6bb62f27bd9f631c47d6c1e82a236b0f408e1b",
+    "test_metrics.csv": "113f3e299dd2f4ebb445e5d8617c3c5cff05f23813e40594571f7f249006f85e"
+  },
+  "test_curve_metrics_sha256": "64914992b4ab1479893033d9c033407ebaa583d9b922fecc3542d7eb9baa9199",
+  "replay_matches_original_curves_and_coefficients": true
+}
