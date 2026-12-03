@@ -238,7 +238,7 @@ class ConicFTRLTests(unittest.TestCase):
             for p, opt in ((cpu, old), (gpu, new)):
                 p.grad = p.detach().clone() * 0.1
                 opt.step()
-            torch.testing.assert_close(cpu, gpu.cpu())
+            torch.testing.assert_close(cpu.detach(), gpu.detach().cpu())
 
 
 if __name__ == '__main__':

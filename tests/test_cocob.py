@@ -61,7 +61,7 @@ class COCOBTests(unittest.TestCase):
                         combined.step()
                         for optimizer in separate:
                             optimizer.step()
-                        torch.testing.assert_close(points[0], torch.ones_like(points[0]), rtol=0, atol=0)
+                        torch.testing.assert_close(points[0].detach(), torch.ones_like(points[0]), rtol=0, atol=0)
                         for p, q, optimizer in zip(points, copies, separate):
                             torch.testing.assert_close(p, q, rtol=0, atol=0)
                             for key, value in combined.state[p].items():
@@ -123,7 +123,7 @@ class COCOBTests(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError, 'non-finite'):
             opt.step()
         for p, previous in zip(params, before_points):
-            torch.testing.assert_close(p, previous, rtol=0, atol=0)
+            torch.testing.assert_close(p.detach(), previous, rtol=0, atol=0)
         for key, values in before_state['state'].items():
             for name, value in values.items():
                 torch.testing.assert_close(opt.state_dict()['state'][key][name], value, rtol=0, atol=0)
@@ -143,7 +143,7 @@ for foreach in (False, True):
         optimizer = COCOB([p], foreach=foreach)
         p.grad = torch.tensor([gradient, 0.])
         optimizer.step()
-        torch.testing.assert_close(p, torch.tensor([-.01, 0.]))
+        torch.testing.assert_close(p.detach(), torch.tensor([-.01, 0.]))
 """
         result = subprocess.run([sys.executable, '-c', script], capture_output=True, text=True)
         if result.returncode == 77:

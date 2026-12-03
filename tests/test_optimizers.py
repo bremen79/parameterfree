@@ -150,10 +150,10 @@ class OptimizerTests(unittest.TestCase):
                         p.grad = torch.tensor([scale, 0.])
                         opt.step()
                         expected = -.01 if scale else 0.
-                        torch.testing.assert_close(p, torch.tensor([expected, 0.]))
+                        torch.testing.assert_close(p.detach(), torch.tensor([expected, 0.]))
                         opt.step()
                         expected = -.0202 if scale else 0.
-                        torch.testing.assert_close(p, torch.tensor([expected, 0.]))
+                        torch.testing.assert_close(p.detach(), torch.tensor([expected, 0.]))
                         self.assertTrue(all(torch.isfinite(value).all() for value in opt.state[p].values()))
 
     def test_cocob_rejects_checkpoint_without_configuration(self):
@@ -203,7 +203,7 @@ class OptimizerTests(unittest.TestCase):
                         p.grad = torch.tensor([gradient, 0.], device='cuda')
                         optimizer.step()
                         expected = -.01 if gradient else 0.
-                        torch.testing.assert_close(p.cpu(), torch.tensor([expected, 0.]))
+                        torch.testing.assert_close(p.detach().cpu(), torch.tensor([expected, 0.]))
 
     def test_cocob_first_rejected_step_preserves_state_and_wrapper_buffers(self):
         for foreach in cocob_foreach_modes():
@@ -219,8 +219,8 @@ class OptimizerTests(unittest.TestCase):
             self.assertNotIn(p, opt.state)
             self.assertEqual(set(opt.state[q]), {'wrapper_buffer'})
             self.assertIs(opt.state[q]['wrapper_buffer'], buffer)
-            torch.testing.assert_close(p, torch.tensor([1., -2.]), rtol=0, atol=0)
-            torch.testing.assert_close(q, torch.ones(1), rtol=0, atol=0)
+            torch.testing.assert_close(p.detach(), torch.tensor([1., -2.]), rtol=0, atol=0)
+            torch.testing.assert_close(q.detach(), torch.ones(1), rtol=0, atol=0)
             self.assertEqual(opt.state_dict()['param_groups'], before['param_groups'])
             q.grad = torch.ones_like(q)
             opt.step()
